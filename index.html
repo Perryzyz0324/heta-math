@@ -36,8 +36,8 @@ h2{font-size:clamp(22px,4vw,36px);text-align:center}
 .tab{min-height:58px;padding:8px 18px;border:none;border-radius:18px;font-size:clamp(16px,2.2vw,24px);font-weight:900;background:#ffffff22;color:#fff;cursor:pointer}
 .tab.on{background:#ffd76a;color:#1b2550}
 .tab.lock{opacity:.45}
-.level-grid{flex:1;width:100%;max-width:1000px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:center;padding:10px;overflow-y:auto}
-.lv{border:none;border-radius:28px;background:linear-gradient(145deg,#4a5fb0,#6b3fa0);color:#fff;min-height:min(26vh,190px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 0 #0005;cursor:pointer;padding:10px}
+.level-grid{flex:1;width:100%;max-width:1000px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start;padding:8px 10px 18px;overflow-y:auto}
+.lv{border:none;border-radius:24px;background:linear-gradient(145deg,#4a5fb0,#6b3fa0);color:#fff;min-height:min(20vh,148px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 7px 0 #0005;cursor:pointer;padding:8px}
 .lv.s2{background:linear-gradient(145deg,#1f8a8a,#2d4fa0)}
 .lv.s3{background:linear-gradient(145deg,#d16b2b,#8a346e)}
 .lv.s4{background:linear-gradient(145deg,#b8294d,#53227a)}
@@ -58,15 +58,15 @@ h2{font-size:clamp(22px,4vw,36px);text-align:center}
 .hp{width:min(50vw,420px);height:30px;border-radius:15px;background:#ffffff25;border:3px solid #fff;overflow:hidden}
 .hp i{display:block;height:100%;background:linear-gradient(90deg,#ff4d6d,#ffb347);transition:width .5s}
 .hp-label{font-size:22px;font-weight:900;margin-right:8px}
-#bossView{display:none;width:100%;height:36vh;position:relative;flex-shrink:0;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#3b1f6b,#0b0d24 70%)}
+#bossView{display:none;width:100%;height:33vh;position:relative;flex-shrink:0;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#3b1f6b,#0b0d24 70%)}
 #bossView canvas{display:block;width:100%;height:100%}
 .boss-mode #bossView{display:block}
-.qtext{font-size:clamp(24px,3.6vw,40px);font-weight:800;text-align:center;min-height:1.4em;flex-shrink:0;padding:0 8px}
-.stage{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0;position:relative}
-.eq{font-size:clamp(36px,6vw,64px);font-weight:900;color:#ffd76a;opacity:0;transition:opacity 1s;min-height:1.2em;flex-shrink:0;letter-spacing:4px}
-.eq.show{opacity:1}
-.choices{width:100%;display:flex;gap:min(4vw,32px);justify-content:center;min-height:min(22vw,140px);flex-shrink:0;margin-bottom:6px}
-.choice{width:min(24vw,150px);height:min(22vw,140px);min-width:88px;min-height:88px;border:none;border-radius:28px;background:#fff;color:#1b2550;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 7px 0 #b9c2e6;cursor:pointer;transition:opacity .3s,background .3s}
+.qtext{font-size:clamp(20px,3vw,34px);font-weight:800;text-align:center;min-height:1.3em;flex-shrink:0;padding:2px 8px;line-height:1.25}
+.stage{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;position:relative;overflow:hidden}
+.eq{font-size:clamp(30px,5vw,52px);font-weight:900;color:#ffd76a;opacity:0;transition:opacity .6s;flex-shrink:0;letter-spacing:3px;line-height:1.15;display:none}
+.eq.show{opacity:1;display:block}
+.choices{width:100%;display:flex;gap:min(4vw,32px);justify-content:center;min-height:min(18vw,118px);flex-shrink:0;margin:4px 0 6px}
+.choice{width:min(24vw,150px);height:min(18vw,118px);min-width:88px;min-height:84px;border:none;border-radius:26px;background:#fff;color:#1b2550;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 7px 0 #b9c2e6;cursor:pointer;transition:opacity .3s,background .3s}
 .choice:active{transform:translateY(4px)}
 .choice .n{font-size:min(9vw,58px);font-weight:900;line-height:1}
 .choice .dots{display:grid;grid-template-columns:repeat(5,10px);gap:3px;min-height:10px}
@@ -115,9 +115,9 @@ h2{font-size:clamp(22px,4vw,36px);text-align:center}
 .minirow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:94vw}
 .minirow .card,.minirow .slot{--s:min(6.5vw,8vh,58px)}
 /* 位值块（50 / 100 以内十位能量条 + 个位能量块） */
-.eqbar{font-size:clamp(28px,5vw,54px);font-weight:900;background:#ffffff14;padding:6px 22px;border-radius:18px;letter-spacing:3px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.eqbar{font-size:clamp(24px,4vw,44px);font-weight:900;background:#ffffff14;padding:4px 18px;border-radius:16px;letter-spacing:3px;display:flex;align-items:center;gap:8px;flex-shrink:0}
 .tcol{color:#ffd76a}.ocol{color:#7fdcff}
-.b10{--rw:min(3.6vw,28px);--rh:min(16vh,118px);--cw:min(4.2vw,32px);display:flex;gap:16px;justify-content:center;align-items:stretch;max-width:96vw}
+.b10{--rw:min(3.4vw,26px);--rh:min(14vh,104px);--cw:min(3.8vw,30px);display:flex;gap:14px;justify-content:center;align-items:stretch;max-width:96vw}
 .b10-col{background:#ffffff12;border:2px solid #ffffff30;border-radius:18px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:min(38vw,220px)}
 .b10-col.ones{min-width:min(34vw,200px)}
 .b10-hd{font-size:clamp(14px,2vw,20px);font-weight:800;opacity:.9;white-space:nowrap}
@@ -161,32 +161,54 @@ h2{font-size:clamp(22px,4vw,36px);text-align:center}
 .boss-mode .b10{--rw:min(3vw,22px);--rh:min(11vh,78px);--cw:min(3.2vw,22px);gap:10px}
 .boss-mode .b10-col{padding:6px 10px;min-width:140px}
 .boss-mode .actbtn{min-height:58px;font-size:clamp(18px,2.4vw,24px);padding:6px 18px}
-/* 每关怪兽战区 & 强打击特效 */
-#mobBar{width:100%;max-width:780px;display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1d1748cc,#3b1d5ecc);border:3px solid #ffffff38;border-radius:22px;padding:8px 16px;flex-shrink:0;position:relative;box-shadow:0 6px 20px #0006;margin-bottom:4px}
+/* 每关怪兽战区（小兵波次 -> 关底全身 Boss + 追踪导弹） */
+#mobBar{width:100%;max-width:860px;min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(180deg,#161b47cc,#2a1954cc 75%,#3e2466cc);border:3px solid #ffffff38;border-radius:22px;padding:8px 16px;flex-shrink:0;position:relative;box-shadow:0 6px 20px #0006;margin-bottom:4px;overflow:visible}
 .boss-mode #mobBar{display:none}
-.mob-av{width:72px;height:72px;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;animation:float 1.8s ease-in-out infinite alternate;transition:transform .15s,filter .15s}
-.mob-av svg{width:100%;height:100%;filter:drop-shadow(0 4px 8px #0008)}
-.mob-av.hit{animation:mobHit .42s ease-out;filter:brightness(2.8) saturate(1.4)}
-.mob-av.shield::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:4px solid #7fdcff;box-shadow:0 0 22px #7fdcff,inset 0 0 14px #7fdcff88;animation:shieldPop .7s ease-out}
-.mob-av.ko{animation:mobKO .65s ease-in forwards}
+.hero-pad{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;width:86px;position:relative}
+.hero-pad svg{width:76px;height:76px;filter:drop-shadow(0 4px 8px #0008)}
+.hero-pad.fire{animation:heroRecoil .28s ease-out}
+@keyframes heroRecoil{30%{transform:translateX(-8px) rotate(-6deg)}}
+.wave-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#ff3b6b,#ff8f3f);color:#fff;font-size:13px;font-weight:900;padding:2px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 2px 8px #0006}
+.wave-tag.boss{background:linear-gradient(90deg,#ffd76a,#ff5a2b);color:#1b0a2a}
+.wave-side{flex:1;display:flex;align-items:flex-end;justify-content:space-around;gap:10px;min-height:94px;position:relative}
+.unit{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;transition:transform .3s,opacity .35s}
+.unit .u-hpw{display:flex;align-items:center;gap:5px;width:110px}
+.unit.is-boss .u-hpw{width:190px}
+.unit .u-name{font-size:13px;font-weight:900;color:#fff;white-space:nowrap;text-shadow:0 1px 4px #000}
+.unit.is-boss .u-name{font-size:16px;color:#ffd76a}
+.unit .mhp{flex:1;height:14px;border-radius:8px;background:#0b0e26;border:2px solid #ffffff80;overflow:hidden}
+.unit.is-boss .mhp{height:18px;border-color:#ffd76a}
+.mhp i{display:block;height:100%;background:linear-gradient(90deg,#ff3b6b,#ff8f3f 60%,#ffd76a);transition:width .35s cubic-bezier(.2,.8,.3,1);box-shadow:inset 0 2px 0 #ffffff44}
+.mhp.low i{background:linear-gradient(90deg,#ff1e42,#ff5722)}
+.u-hpt{font-size:12px;font-weight:900;color:#ffd76a;white-space:nowrap}
+.u-body{width:76px;height:76px;position:relative;display:flex;align-items:center;justify-content:center;animation:float 1.8s ease-in-out infinite alternate;transition:transform .25s,filter .15s}
+.unit.is-boss .u-body{width:96px;height:96px}
+.u-body svg{width:100%;height:100%;filter:drop-shadow(0 5px 8px #0009)}
+.unit.active .u-body{filter:drop-shadow(0 0 10px #ffd76a88)}
+.unit.dead{opacity:.18;transform:scale(.55) rotate(18deg);pointer-events:none}
+.unit.dead .u-body{animation:none}
+.u-body.hit{animation:mobHit .42s ease-out;filter:brightness(2.8) saturate(1.4)}
+.u-body.powerup{animation:mobPower .55s ease-out}
+.u-body.shield::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:4px solid #7fdcff;box-shadow:0 0 22px #7fdcff,inset 0 0 14px #7fdcff88;animation:shieldPop .7s ease-out}
+.u-body.ko{animation:mobKO .65s ease-in forwards}
+.pwr-tag{position:absolute;top:-6px;right:-14px;background:linear-gradient(90deg,#b5179e,#ff006e);color:#fff;font-size:11px;font-weight:900;padding:2px 6px;border-radius:8px;box-shadow:0 0 10px #ff006e;white-space:nowrap;z-index:4}
 @keyframes mobHit{0%{transform:translateX(0) scale(1)}25%{transform:translateX(14px) rotate(12deg) scale(.9)}60%{transform:translateX(-10px) rotate(-8deg) scale(1.06)}100%{transform:translateX(0) scale(1)}}
+@keyframes mobPower{0%{transform:scale(1)}45%{transform:scale(1.26);filter:drop-shadow(0 0 20px #ff006e) brightness(1.4)}100%{transform:scale(1.12)}}
 @keyframes mobKO{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-14deg);filter:brightness(3)}100%{transform:scale(.1) rotate(360deg);opacity:0;filter:brightness(4)}}
 @keyframes shieldPop{0%{transform:scale(.6);opacity:0}40%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:0}}
-.mob-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.mob-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.mob-name{font-size:clamp(16px,2.4vw,24px);font-weight:900;color:#fff;white-space:nowrap}
-.mob-lv{font-size:14px;font-weight:900;padding:2px 8px;border-radius:10px;background:#ffd76a;color:#1b2550;margin-left:6px}
-.mob-lv.lv2{background:linear-gradient(90deg,#ffd76a,#ff9f43)}
-.mob-lv.lv3{background:linear-gradient(90deg,#ff6b6b,#ff3cf0);color:#fff}
-.mob-hpw{display:flex;align-items:center;gap:10px}
-.mhp{flex:1;height:24px;border-radius:12px;background:#0b0e26;border:2px solid #ffffff70;overflow:hidden;position:relative}
-.mhp i{display:block;height:100%;background:linear-gradient(90deg,#ff3b6b,#ff8f3f 60%,#ffd76a);transition:width .35s cubic-bezier(.2,.8,.3,1);box-shadow:inset 0 3px 0 #ffffff44}
-.mhp.low i{background:linear-gradient(90deg,#ff1e42,#ff5722)}
-.mob-hpt{font-size:18px;font-weight:900;color:#ffd76a;min-width:68px;text-align:right}
-.combo{font-size:17px;font-weight:900;color:#7ee8a2;text-shadow:0 2px 6px #000}
+.combo{font-size:14px;font-weight:900;color:#7ee8a2;text-shadow:0 2px 6px #000;min-height:18px;white-space:nowrap}
+.missile{position:fixed;z-index:112;width:58px;height:26px;pointer-events:none;left:0;top:0;transform-origin:center center;filter:drop-shadow(0 0 10px #ffae34)}
+.mtrail{position:fixed;z-index:108;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff,#ffae34 45%,transparent 75%);pointer-events:none;transition:transform .4s,opacity .4s}
+.step-pill{font-size:clamp(14px,2vw,20px);font-weight:900;color:#1b2550;background:#7ee8a2;padding:3px 14px;border-radius:12px}
+.b10-col.focus{border-color:#ffd76a;box-shadow:0 0 18px #ffd76a55;background:#ffd76a16}
+.stage-boss{grid-column:1/-1;min-height:min(16vh,112px)!important;flex-direction:row!important;gap:18px!important;padding:10px 22px!important;background:radial-gradient(ellipse at 30% 50%,#7a1f5c,#1b113a 80%)!important;border:3px solid #ffd76a;box-shadow:0 0 24px #ffd76a55,0 6px 0 #0005!important}
+.stage-boss .lv-ic{font-size:clamp(42px,7vh,62px)!important}
+.stage-boss .sb-tx{text-align:left;display:flex;flex-direction:column;gap:4px}
+.bosstile.army{grid-column:1/-1;min-height:min(38vh,280px);background:radial-gradient(ellipse at 50% 60%,#9e2a2b,#240046 75%);border:4px solid #ffd76a;box-shadow:0 0 40px #ffd76a88,0 8px 0 #0006}
+.holo.champ{border-color:#7fdcff;background:linear-gradient(145deg,#10002b,#3c096c 40%,#ff006e 75%,#ffd76a);box-shadow:0 0 40px #7fdcffaa}
 .rankbar{font-size:clamp(14px,2vw,20px);font-weight:900;color:#ffd76a;background:#ffffff18;padding:4px 16px;border-radius:14px;margin-bottom:4px;flex-shrink:0}
-.logic{font-size:clamp(15px,2.2vw,22px);font-weight:800;color:#9ce6ff;text-align:center;min-height:1.3em;flex-shrink:0;opacity:0;transition:opacity .4s}
-.logic.show{opacity:1}
+.logic{font-size:clamp(14px,2vw,20px);font-weight:800;color:#9ce6ff;text-align:center;flex-shrink:0;opacity:0;transition:opacity .4s;display:none}
+.logic.show{opacity:1;display:block}
 .screen-shake{animation:scrShake .32s ease-out}
 @keyframes scrShake{0%{transform:translate(0,0)}20%{transform:translate(-7px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(4px,-2px)}100%{transform:translate(0,0)}}
 #fxFlash{position:fixed;inset:0;background:radial-gradient(circle,#fff,#ffd76a);opacity:0;pointer-events:none;z-index:120;transition:opacity .12s}
@@ -246,7 +268,7 @@ td,th{border-bottom:1px solid #ffffff30;padding:9px 6px;text-align:left}
 .row label.chk{display:flex;align-items:center;gap:8px;background:#ffffff18;padding:10px 14px;border-radius:12px;min-height:56px}
 .row input[type=checkbox]{width:28px;height:28px}
 .note{font-size:16px;opacity:.75;line-height:1.6}
-@media (max-width:600px){.level-grid{grid-template-columns:repeat(2,1fr)}.boss-grid{grid-template-columns:1fr!important}.bosstile{min-height:min(32vh,220px)}.tabs{gap:6px}.tab{min-height:46px;padding:6px 11px;font-size:15px;border-radius:14px}.topbar .sp{width:56px}.pip{width:18px;height:18px}.progress{gap:6px}.btn.icon{width:64px;min-width:64px;min-height:64px;font-size:28px}.tb-right{gap:8px}.hp{width:22vw}.hp-label{font-size:14px;margin-right:2px}.topbar{gap:6px}.b10{--rw:16px;--rh:76px;--cw:20px;gap:8px}.b10-col{padding:6px 8px;min-width:0;flex:1}.b10-col.ones{min-width:0;flex:1}.rods{gap:4px}.cubes{gap:4px}.rod span{font-size:9px;padding:0 1px}.actbtn{min-height:60px;font-size:18px;padding:8px 14px}#mobBar{padding:6px 10px;gap:8px}.mob-av{width:54px;height:54px}.mhp{height:18px}.mob-hpt{font-size:15px;min-width:52px}.kp-key{min-height:50px;font-size:26px}.kp-disp{height:54px;min-width:96px;font-size:34px}.kp-fire{min-height:54px;min-width:110px;font-size:20px}.kp-del{min-height:54px;min-width:58px;font-size:22px}}
+@media (max-width:600px){.level-grid{grid-template-columns:repeat(2,1fr)}.boss-grid{grid-template-columns:1fr!important}.bosstile{min-height:min(24vh,170px)}.tabs{gap:6px}.tab{min-height:44px;padding:5px 10px;font-size:14px;border-radius:14px}.topbar .sp{width:56px}.pip{width:18px;height:18px}.progress{gap:6px}.btn.icon{width:64px;min-width:64px;min-height:64px;font-size:28px}.tb-right{gap:8px}.hp{width:22vw}.hp-label{font-size:14px;margin-right:2px}.topbar{gap:6px}.b10{--rw:16px;--rh:72px;--cw:20px;gap:8px}.b10-col{padding:6px 8px;min-width:0;flex:1}.b10-col.ones{min-width:0;flex:1}.rods{gap:4px}.cubes{gap:4px}.rod span{font-size:9px;padding:0 1px}.actbtn{min-height:58px;font-size:17px;padding:8px 14px}#mobBar{min-height:90px;padding:6px 10px;gap:6px}.hero-pad{width:60px}.hero-pad svg{width:54px;height:54px}.u-body{width:58px;height:58px}.unit.is-boss .u-body{width:74px;height:74px}.unit .u-hpw{width:86px}.unit.is-boss .u-hpw{width:140px}.kp-key{min-height:50px;font-size:26px}.kp-disp{height:54px;min-width:96px;font-size:34px}.kp-fire{min-height:54px;min-width:110px;font-size:20px}.kp-del{min-height:54px;min-width:58px;font-size:22px}}
 </style>
 </head>
 <body>
@@ -270,11 +292,9 @@ td,th{border-bottom:1px solid #ffffff30;padding:9px 6px;text-align:left}
   <div class="topbar"><div class="sp"></div><div id="progress" class="progress"></div>
     <div class="tb-right"><button class="btn icon" id="btnSpeak" aria-label="再听一遍">🔊</button><button class="btn icon ghost" id="btnHome" aria-label="回地图">🏠</button></div></div>
   <div id="mobBar">
-    <div id="mobAv" class="mob-av"></div>
-    <div class="mob-info">
-      <div class="mob-top"><div class="mob-name"><span id="mobName"></span><span id="mobLv" class="mob-lv"></span></div><div id="combo" class="combo"></div></div>
-      <div class="mob-hpw"><div id="mobHp" class="mhp"><i></i></div><div id="mobHpT" class="mob-hpt"></div></div>
-    </div>
+    <div id="waveTag" class="wave-tag">第 1 波：小兵出击</div>
+    <div id="heroPad" class="hero-pad"><div id="heroSvg"></div><div id="combo" class="combo"></div></div>
+    <div id="waveStage" class="wave-side"></div>
   </div>
   <div id="bossView"></div>
   <div id="qtext" class="qtext"></div>
@@ -340,47 +360,121 @@ const QPER = 5;       // 每关题数
 const BOSS_HP = 10;   // Boss 血量 = 打赢需要答对的题数
 
 const LEVELS = [
-  {id:'see',      s:1, ord:1,   name:'一眼看能量', icon:'⚡', mob:'电光史莱姆', mc:['#4ecdc4','#1a535c']},
-  {id:'count',    s:1, ord:2,   name:'数一数水晶', icon:'💎', mob:'水晶甲虫兽', mc:['#5aa9f5','#23428c']},
-  {id:'hide',     s:1, ord:3,   name:'传送门藏卡', icon:'🌀', mob:'时空幽灵兽', mc:['#9b5de5','#3a1c71']},
-  {id:'add',      s:1, ord:4,   name:'抽卡进卡组', icon:'🃏', mob:'烈火魔偶兽', mc:['#ff7b54','#9b2226']},
-  {id:'sub',      s:1, ord:5,   name:'能量球发射', icon:'🚀', mob:'星云飞翼兽', mc:['#43aa8b','#1d3557']},
-  {id:'cmp',      s:1, ord:6,   name:'两队比一比', icon:'⚔️', mob:'双刃铁甲兽', mc:['#f15bb5','#6a040f']},
-  {id:'ten',      s:2, ord:1,   name:'凑十能量',   icon:'🔟', mob:'十格石像鬼', mc:['#00bbf9','#1b4965']},
-  {id:'teen',     s:2, ord:2,   name:'认识十几',   icon:'🧮', mob:'双核磁力兽', mc:['#00f5d4','#0b525b']},
-  {id:'eqx',      s:2, ord:3,   name:'算式闪电战', icon:'⚡', mob:'雷霆迅猛兽', mc:['#fee440','#9a031e']},
-  {id:'mys',      s:2, ord:4,   name:'神秘数字',   icon:'❓', mob:'迷雾幻影兽', mc:['#c77dff','#3c096c']},
-  {id:'add20',    s:2, ord:5,   name:'凑十大法',   icon:'🔥', mob:'熔岩巨拳兽', mc:['#ff6d00','#7f1d1d']},
-  {id:'sub20',    s:3, ord:1,   name:'破十大法',   icon:'💥', mob:'冰霜破甲兽', mc:['#48cae4','#023e8a']},
-  {id:'tens',     s:3, ord:2,   name:'整十能量条', icon:'🔋', mob:'整十机甲熊', mc:['#f4a261','#9c4221']},
-  {id:'place',    s:3, ord:3,   name:'十位与个位', icon:'🧱', mob:'位值方块龙', mc:['#e76f51','#6b21a8']},
-  {id:'no50',     s:3, ord:4,   name:'50内稳步算', icon:'🛡️', mob:'重盾犀牛兽', mc:['#e9c46a','#7c2d12']},
-  {id:'add50',    s:3, ord:5,   name:'50内满十进', icon:'⚡', mob:'进位蓄电狮', mc:['#fb8500','#9d0208']},
-  {id:'sub50',    s:3, ord:6,   name:'50内拆条借', icon:'🪓', mob:'裂甲暗影狼', mc:['#ff4d6d','#590d22']},
-  {id:'no100',    s:4, ord:1,   name:'百内稳扎算', icon:'🏰', mob:'堡垒泰坦兽', mc:['#f72585','#3a0ca3']},
-  {id:'add100',   s:4, ord:2,   name:'百内进位爆', icon:'🌋', mob:'火山霸王兽', mc:['#ff5400','#6a040f']},
-  {id:'sub100',   s:4, ord:3,   name:'百内借位破', icon:'⚔️', mob:'赤炎斩月龙', mc:['#e63946','#1d3557']},
-  {id:'eq100',    s:4, ord:4,   name:'百内闪电战', icon:'👑', mob:'超能机甲王', mc:['#ffbe0b','#7209b7']},
-  {id:'round10',  s:3, ord:3.5, name:'凑整十充能', icon:'🎯', mob:'充能磁暴兽', mc:['#38b000','#004b23']},
-  {id:'mental100',s:4, ord:5,   name:'百内心算王', icon:'🧠', mob:'终极星核兽', mc:['#ff006e','#240046']}
+  {id:'see',      s:1, ord:1,   name:'一眼看能量', icon:'⚡', mob:'电光小兵', boss:'雷电领主', mt:'squid',  bt:'mech',   mc:['#4ecdc4','#1a535c']},
+  {id:'count',    s:1, ord:2,   name:'数一数水晶', icon:'💎', mob:'水晶蜘蛛', boss:'晶核巨蟹', mt:'spider', bt:'golem',  mc:['#5aa9f5','#23428c']},
+  {id:'hide',     s:1, ord:3,   name:'传送门藏卡', icon:'🌀', mob:'幽灵触手', boss:'时空魔翼', mt:'squid',  bt:'dragon', mc:['#9b5de5','#3a1c71']},
+  {id:'add',      s:1, ord:4,   name:'抽卡进卡组', icon:'🃏', mob:'火球小兽', boss:'烈火暴龙', mt:'mech',   bt:'dino',   mc:['#ff7b54','#9b2226']},
+  {id:'sub',      s:1, ord:5,   name:'能量球发射', icon:'🚀', mob:'飞翼侦察', boss:'星云飞龙', mt:'dragon', bt:'dragon', mc:['#43aa8b','#1d3557']},
+  {id:'cmp',      s:1, ord:6,   name:'两队比一比', icon:'⚔️', mob:'铁甲步兵', boss:'双刃战将', mt:'mech',   bt:'mech',   mc:['#f15bb5','#6a040f']},
+  {id:'ten',      s:2, ord:1,   name:'凑十能量',   icon:'🔟', mob:'石像小兵', boss:'十格巨像', mt:'golem',  bt:'golem',  mc:['#00bbf9','#1b4965']},
+  {id:'teen',     s:2, ord:2,   name:'认识十几',   icon:'🧮', mob:'磁力蛛兵', boss:'双核机甲', mt:'spider', bt:'mech',   mc:['#00f5d4','#0b525b']},
+  {id:'eqx',      s:2, ord:3,   name:'算式闪电战', icon:'⚡', mob:'迅猛小龙', boss:'雷霆霸王', mt:'dino',   bt:'dino',   mc:['#fee440','#9a031e']},
+  {id:'mys',      s:2, ord:4,   name:'神秘数字',   icon:'❓', mob:'迷雾水母', boss:'幻影魔龙', mt:'squid',  bt:'dragon', mc:['#c77dff','#3c096c']},
+  {id:'add20',    s:2, ord:5,   name:'凑十大法',   icon:'🔥', mob:'熔岩小拳', boss:'烈焰巨像', mt:'golem',  bt:'golem',  mc:['#ff6d00','#7f1d1d']},
+  {id:'sub20',    s:3, ord:1,   name:'破十大法',   icon:'💥', mob:'冰晶蜘蛛', boss:'寒冰巨龙', mt:'spider', bt:'dragon', mc:['#48cae4','#023e8a']},
+  {id:'tens',     s:3, ord:2,   name:'整十能量条', icon:'🔋', mob:'电池步兵', boss:'整十重甲', mt:'mech',   bt:'golem',  mc:['#f4a261','#9c4221']},
+  {id:'place',    s:3, ord:3,   name:'十位与个位', icon:'🧱', mob:'方块小龙', boss:'位值霸王', mt:'dino',   bt:'dino',   mc:['#e76f51','#6b21a8']},
+  {id:'no50',     s:3, ord:4,   name:'50内稳步算', icon:'🛡️', mob:'铁盾小兵', boss:'重甲犀牛', mt:'mech',   bt:'golem',  mc:['#e9c46a','#7c2d12']},
+  {id:'add50',    s:3, ord:5,   name:'50内满十进', icon:'⚡', mob:'蓄电小兽', boss:'进位雷龙', mt:'squid',  bt:'dragon', mc:['#fb8500','#9d0208']},
+  {id:'sub50',    s:3, ord:6,   name:'50内拆条借', icon:'🪓', mob:'暗影蛛兵', boss:'裂甲暴龙', mt:'spider', bt:'dino',   mc:['#ff4d6d','#590d22']},
+  {id:'no100',    s:4, ord:1,   name:'百内稳扎算', icon:'🏰', mob:'堡垒炮兵', boss:'泰坦巨神', mt:'mech',   bt:'golem',  mc:['#f72585','#3a0ca3']},
+  {id:'add100',   s:4, ord:2,   name:'百内进位爆', icon:'🌋', mob:'岩浆小龙', boss:'火山龙皇', mt:'dino',   bt:'dragon', mc:['#ff5400','#6a040f']},
+  {id:'sub100',   s:4, ord:3,   name:'百内借位破', icon:'⚔️', mob:'赤炎幽灵', boss:'斩月机甲', mt:'squid',  bt:'mech',   mc:['#e63946','#1d3557']},
+  {id:'eq100',    s:4, ord:4,   name:'百内闪电战', icon:'👑', mob:'星际蛛兵', boss:'超能战神', mt:'spider', bt:'mech',   mc:['#ffbe0b','#7209b7']},
+  {id:'round10',  s:3, ord:3.5, name:'凑整十充能', icon:'🎯', mob:'磁暴水母', boss:'充能巨兽', mt:'squid',  bt:'golem',  mc:['#38b000','#004b23']},
+  {id:'mental100',s:4, ord:5,   name:'百内心算王', icon:'🧠', mob:'星核卫兵', boss:'终极星龙', mt:'mech',   bt:'dragon', mc:['#ff006e','#240046']}
 ];
+const STAGE_BOSSES = {
+  1:{tier:1, name:'雷霆巨像',     sub:'第一季 10以内 3D大魔王',  icon:'⚡', hp:8,  voice:'s1_boss',   win:'boss_win',  deck:'legends'},
+  2:{tier:2, name:'混沌魔龙',     sub:'第二季 20以内 3D大魔王',  icon:'🐉', hp:8,  voice:'boss_come', win:'boss_win',  deck:'legends'},
+  3:{tier:3, name:'熔岩重甲兽',   sub:'第三季 50以内 3D大魔王',  icon:'🌋', hp:8,  voice:'s3_boss',   win:'boss2_win', deck:'supremes'},
+  4:{tier:4, name:'烈焰百数龙王', sub:'第四季 100以内 3D大魔王', icon:'👑', hp:10, voice:'boss2_come',win:'boss2_win', deck:'supremes'},
+  5:{tier:5, name:'终极合体大魔王',sub:'炫卡小兵军团 3D三维决战', icon:'⚔️', hp:12, voice:'army_come', win:'army_win',  deck:'champions'}
+};
+const CHAMPIONS = [{id:'C0',e:'🌌',n:'宇宙战神卡',champ:1},{id:'C1',e:'🎖️',n:'百数总司令卡',champ:1},{id:'C2',e:'🏆',n:'全能数学皇卡',champ:1}];
 function orderedIdxs(){ return LEVELS.map((lv,i)=>({lv,i})).sort((a,b)=>a.lv.s-b.lv.s || a.lv.ord-b.lv.ord).map(x=>x.i); }
 function mobTier(i){ const c=S.levels[i].completed||0; return c>=3?3:c>=1?2:1; }
-function mobSVG(lv, tier){
-  const [c1,c2]=lv.mc||['#ff7a5c','#6b3fa0'], crown = tier>=2 ? `<polygon points="30,18 40,6 50,16 60,6 70,18" fill="#ffd76a" stroke="#fff" stroke-width="2"/>` : '';
-  const aura = tier>=3 ? `<circle cx="50" cy="54" r="44" fill="none" stroke="#ff5a2b" stroke-width="4" stroke-dasharray="8 6"/>` : '';
-  return `<svg viewBox="0 0 100 100">${aura}<defs><linearGradient id="mg${lv.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`
-    + `<polygon points="18,34 6,16 30,26" fill="${c1}" stroke="#fff" stroke-width="2"/><polygon points="82,34 94,16 70,26" fill="${c1}" stroke="#fff" stroke-width="2"/>`
-    + `<rect x="18" y="22" width="64" height="62" rx="22" fill="url(#mg${lv.id})" stroke="#fff" stroke-width="3"/>`
-    + `${crown}<circle cx="37" cy="48" r="8" fill="#141830"/><circle cx="63" cy="48" r="8" fill="#141830"/>`
-    + `<circle cx="39" cy="46" r="4" fill="#ffe14a"/><circle cx="65" cy="46" r="4" fill="#ffe14a"/>`
-    + `<path d="M34,68 L42,62 L50,68 L58,62 L66,68" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function heroSVG(){
+  return `<svg viewBox="0 0 110 110"><ellipse cx="55" cy="102" rx="30" ry="6" fill="#0005"/>`
+    + `<rect x="34" y="74" width="14" height="24" rx="5" fill="#2a7fff" stroke="#fff" stroke-width="2.5"/>`
+    + `<rect x="62" y="74" width="14" height="24" rx="5" fill="#2a7fff" stroke="#fff" stroke-width="2.5"/>`
+    + `<rect x="28" y="42" width="54" height="36" rx="12" fill="#3b82f6" stroke="#fff" stroke-width="2.5"/>`
+    + `<circle cx="55" cy="60" r="9" fill="#ffd76a" stroke="#fff" stroke-width="2"/>`
+    + `<rect x="74" y="28" width="24" height="14" rx="5" fill="#ff5a2b" stroke="#fff" stroke-width="2"/>`
+    + `<polygon points="98,28 108,35 98,42" fill="#ffd76a"/>`
+    + `<rect x="14" y="48" width="14" height="22" rx="6" fill="#60a5fa" stroke="#fff" stroke-width="2"/>`
+    + `<rect x="33" y="14" width="44" height="32" rx="14" fill="#60a5fa" stroke="#fff" stroke-width="2.5"/>`
+    + `<rect x="42" y="23" width="28" height="12" rx="5" fill="#0f172a"/><circle cx="50" cy="29" r="3.5" fill="#7ee8a2"/><circle cx="62" cy="29" r="3.5" fill="#7ee8a2"/>`
+    + `<polygon points="55,4 49,14 61,14" fill="#ffd76a" stroke="#fff" stroke-width="1.5"/></svg>`;
+}
+function bodySVG(kind, c1, c2, isBoss, pwr, uid){
+  const eye = pwr>0 ? '#ff2a2a' : '#ffe14a';
+  const aura = pwr>0 ? `<circle cx="60" cy="62" r="54" fill="none" stroke="#ff006e" stroke-width="4" stroke-dasharray="9 5"/>` : '';
+  const crown = isBoss ? `<polygon points="40,16 48,4 60,14 72,4 80,16" fill="#ffd76a" stroke="#fff" stroke-width="2"/>` : '';
+  const gid = 'g'+uid;
+  const defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`;
+  const sh = `<ellipse cx="60" cy="112" rx="34" ry="6" fill="#0005"/>`;
+  let b = '';
+  if(kind==='mech'){
+    b = `<rect x="36" y="78" width="16" height="28" rx="5" fill="${c2}" stroke="#fff" stroke-width="2.5"/>`
+      + `<rect x="68" y="78" width="16" height="28" rx="5" fill="${c2}" stroke="#fff" stroke-width="2.5"/>`
+      + `<rect x="12" y="44" width="16" height="30" rx="6" fill="${c1}" stroke="#fff" stroke-width="2.5"/>`
+      + `<rect x="92" y="44" width="16" height="30" rx="6" fill="${c1}" stroke="#fff" stroke-width="2.5"/>`
+      + `<rect x="28" y="40" width="64" height="44" rx="12" fill="url(#${gid})" stroke="#fff" stroke-width="3"/>`
+      + `<polygon points="60,50 69,62 60,74 51,62" fill="${eye}" stroke="#fff" stroke-width="2"/>`
+      + `<rect x="36" y="14" width="48" height="30" rx="10" fill="url(#${gid})" stroke="#fff" stroke-width="2.5"/>`
+      + `<rect x="42" y="23" width="36" height="12" rx="5" fill="#141830"/><circle cx="51" cy="29" r="4" fill="${eye}"/><circle cx="69" cy="29" r="4" fill="${eye}"/>`;
+  } else if(kind==='dragon'){
+    b = `<polygon points="36,56 4,24 14,52 6,72 34,70" fill="${c1}" stroke="#fff" stroke-width="2"/>`
+      + `<polygon points="84,56 116,24 106,52 114,72 86,70" fill="${c1}" stroke="#fff" stroke-width="2"/>`
+      + `<path d="M74,88 Q106,96 112,78 Q102,108 72,98 Z" fill="${c2}" stroke="#fff" stroke-width="2"/>`
+      + `<rect x="40" y="84" width="14" height="22" rx="5" fill="${c2}" stroke="#fff" stroke-width="2"/>`
+      + `<rect x="66" y="84" width="14" height="22" rx="5" fill="${c2}" stroke="#fff" stroke-width="2"/>`
+      + `<ellipse cx="60" cy="68" rx="26" ry="26" fill="url(#${gid})" stroke="#fff" stroke-width="3"/>`
+      + `<ellipse cx="60" cy="72" rx="14" ry="16" fill="#ffffff35"/>`
+      + `<polygon points="44,24 34,8 52,20" fill="#ffd76a" stroke="#fff" stroke-width="2"/><polygon points="76,24 86,8 68,20" fill="#ffd76a" stroke="#fff" stroke-width="2"/>`
+      + `<ellipse cx="60" cy="34" rx="22" ry="18" fill="url(#${gid})" stroke="#fff" stroke-width="2.5"/>`
+      + `<circle cx="51" cy="31" r="5" fill="#141830"/><circle cx="69" cy="31" r="5" fill="#141830"/>`
+      + `<circle cx="51" cy="31" r="2.8" fill="${eye}"/><circle cx="69" cy="31" r="2.8" fill="${eye}"/>`
+      + `<path d="M50,43 L55,39 L60,43 L65,39 L70,43" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+  } else if(kind==='spider'){
+    b = `<path d="M32,64 L10,50 L6,74 M34,74 L12,76 L10,98 M38,82 L22,94 L20,108 M88,64 L110,50 L114,74 M86,74 L108,76 L110,98 M82,82 L98,94 L100,108" fill="none" stroke="${c1}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<polygon points="60,16 86,44 76,84 44,84 34,44" fill="url(#${gid})" stroke="#fff" stroke-width="3"/>`
+      + `<circle cx="48" cy="54" r="6" fill="#141830"/><circle cx="60" cy="46" r="7" fill="#141830"/><circle cx="72" cy="54" r="6" fill="#141830"/>`
+      + `<circle cx="48" cy="54" r="3" fill="${eye}"/><circle cx="60" cy="46" r="3.8" fill="${eye}"/><circle cx="72" cy="54" r="3" fill="${eye}"/>`
+      + `<path d="M46,84 L38,98 L48,92 M74,84 L82,98 L72,92" fill="${eye}" stroke="#fff" stroke-width="2"/>`;
+  } else if(kind==='golem'){
+    b = `<rect x="34" y="82" width="20" height="24" rx="6" fill="${c2}" stroke="#fff" stroke-width="2.5"/>`
+      + `<rect x="66" y="82" width="20" height="24" rx="6" fill="${c2}" stroke="#fff" stroke-width="2.5"/>`
+      + `<rect x="6" y="42" width="24" height="42" rx="10" fill="${c1}" stroke="#fff" stroke-width="3"/>`
+      + `<rect x="90" y="42" width="24" height="42" rx="10" fill="${c1}" stroke="#fff" stroke-width="3"/>`
+      + `<polygon points="26,34 94,34 86,86 34,86" fill="url(#${gid})" stroke="#fff" stroke-width="3"/>`
+      + `<circle cx="60" cy="64" r="12" fill="${eye}" stroke="#fff" stroke-width="2.5"/>`
+      + `<rect x="42" y="16" width="36" height="24" rx="8" fill="${c2}" stroke="#fff" stroke-width="2.5"/>`
+      + `<rect x="48" y="24" width="10" height="6" rx="2" fill="${eye}"/><rect x="62" y="24" width="10" height="6" rx="2" fill="${eye}"/>`;
+  } else if(kind==='squid'){
+    b = `<path d="M36,70 Q26,92 32,106 M46,72 Q42,94 48,108 M56,74 Q58,96 54,108 M66,74 Q70,96 66,108 M76,72 Q84,94 78,106 M84,70 Q96,90 90,104" fill="none" stroke="${c1}" stroke-width="7" stroke-linecap="round"/>`
+      + `<path d="M26,64 Q26,18 60,18 Q94,18 94,64 Q94,76 60,76 Q26,76 26,64 Z" fill="url(#${gid})" stroke="#fff" stroke-width="3"/>`
+      + `<circle cx="60" cy="46" r="16" fill="#141830" stroke="#fff" stroke-width="2.5"/><circle cx="60" cy="46" r="9" fill="${eye}"/><circle cx="63" cy="43" r="3" fill="#fff"/>`;
+  } else {
+    b = `<path d="M74,80 Q106,86 112,62 Q100,102 72,96 Z" fill="${c2}" stroke="#fff" stroke-width="2.5"/>`
+      + `<polygon points="62,28 74,22 70,38 82,36 74,50 86,52 76,64" fill="#ffd76a" stroke="#fff" stroke-width="1.5"/>`
+      + `<rect x="38" y="82" width="16" height="24" rx="6" fill="${c2}" stroke="#fff" stroke-width="2.5"/>`
+      + `<rect x="62" y="82" width="16" height="24" rx="6" fill="${c2}" stroke="#fff" stroke-width="2.5"/>`
+      + `<ellipse cx="56" cy="68" rx="24" ry="24" fill="url(#${gid})" stroke="#fff" stroke-width="3"/>`
+      + `<rect x="20" y="56" width="18" height="10" rx="5" fill="${c1}" stroke="#fff" stroke-width="2"/>`
+      + `<rect x="26" y="18" width="46" height="32" rx="12" fill="url(#${gid})" stroke="#fff" stroke-width="3"/>`
+      + `<circle cx="42" cy="30" r="5" fill="#141830"/><circle cx="42" cy="30" r="2.8" fill="${eye}"/>`
+      + `<path d="M28,42 L34,38 L40,42 L46,38 L52,42" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+  }
+  return `<svg viewBox="0 0 120 120">${aura}${defs}${sh}${b}${crown}</svg>`;
 }
 function fighterRank(){
-  const w = S.levels.reduce((a,l)=>a+(l.completed||0),0) + (S.boss.wins||0)*3 + (S.boss2.wins||0)*5;
+  const bw = Object.values(S.stageBoss||{}).reduce((a,x)=>a+(x.wins||0),0);
+  const w = S.levels.reduce((a,l)=>a+(l.completed||0),0) + bw*3;
   const ranks = [[25,'Lv.5 炫卡至尊王'],[15,'Lv.4 百数大师'],[8,'Lv.3 烈焰战神'],[3,'Lv.2 闪电斗士'],[0,'Lv.1 见习斗士']];
   const r = ranks.find(x=>w>=x[0])[1];
-  return {w, label:`🏅 ${nm()} · ${r} ｜ 已消灭 ${S.levels.reduce((a,l)=>a+(l.completed||0),0) + (S.boss.wins||0) + (S.boss2.wins||0)} 只怪兽`};
+  return {w, label:`🏅 ${nm()} · ${r} ｜ 已消灭 ${S.levels.reduce((a,l)=>a+(l.completed||0),0)*3 + bw} 只怪兽与魔王`};
 }
 const CARDS = [
   ['⚡','闪电炫卡','#ffd76a'],['🔥','火焰炫卡','#ff8a5c'],['💧','水流炫卡','#6ab8ff'],['🌪️','旋风炫卡','#9be0c8'],
@@ -410,8 +504,9 @@ function numKeys(n){
 const KEY = 'hetao-xuanka-math-v2', OLDKEY = 'hetao-xuanka-math-v1';
 const newLv = () => ({cur:5,sr:0,sw:0,total:0,right:0,completed:0,wrongs:{}});
 function defaults(){
+  const sb={}; for(let k=1;k<=5;k++) sb[k]={tries:0,wins:0};
   return { settings:{name:CONFIG.name,max:CONFIG.max,minutes:CONFIG.minutes,sound:'full',enabled:LEVELS.map(()=>true),unlockAll:false},
-           levels:LEVELS.map(newLv), cards:{}, legends:{}, supremes:{}, boss:{tries:0,wins:0}, boss2:{tries:0,wins:0} };
+           levels:LEVELS.map(newLv), cards:{}, legends:{}, supremes:{}, champions:{}, boss:{tries:0,wins:0}, boss2:{tries:0,wins:0}, stageBoss:sb };
 }
 function load(){
   const d = defaults();
@@ -423,9 +518,11 @@ function load(){
       const en = (s.settings&&s.settings.enabled)||[];
       d.settings.enabled = LEVELS.map((_,i)=> en[i]===undefined ? true : en[i]);
       d.levels = LEVELS.map((_,i)=> s.levels[i] ? Object.assign(newLv(), s.levels[i]) : newLv());
-      d.cards = s.cards||{}; d.legends = s.legends||{}; d.supremes = s.supremes||{};
+      d.cards = s.cards||{}; d.legends = s.legends||{}; d.supremes = s.supremes||{}; d.champions = s.champions||{};
       d.boss = Object.assign({tries:0,wins:0}, s.boss||{});
       d.boss2 = Object.assign({tries:0,wins:0}, s.boss2||{});
+      if(s.stageBoss){ for(let k=1;k<=5;k++) d.stageBoss[k]=Object.assign({tries:0,wins:0}, s.stageBoss[k]||{}); }
+      else { d.stageBoss[2]=Object.assign({},d.boss); d.stageBoss[4]=Object.assign({},d.boss2); }
       if(!d.settings.sound) d.settings.sound='full';
       if(old) localStorage.setItem(KEY, JSON.stringify(d));
     }
@@ -593,14 +690,65 @@ function koBanner(text){
   const d = el('div','ko-banner', text||'K.O.! ⚡');
   document.body.appendChild(d); setTimeout(()=>d.remove(), 950);
 }
-function flyTo(target){
+function missileSVG(){
+  return `<svg viewBox="0 0 64 28"><polygon points="0,14 14,6 14,22" fill="#ffae34"/><polygon points="5,14 15,9 15,19" fill="#fff"/>`
+    + `<rect x="14" y="6" width="32" height="16" rx="6" fill="#ff4d6d" stroke="#fff" stroke-width="2"/>`
+    + `<polygon points="44,6 62,14 44,22" fill="#ffd76a" stroke="#fff" stroke-width="2"/>`
+    + `<circle cx="30" cy="14" r="4" fill="#7fdcff"/></svg>`;
+}
+function fireMissile(fromEl, target){
   return new Promise(res=>{
-    const c=pick(CARDS), f=card(c.c,c.e); f.classList.add('flycard'); document.body.appendChild(f);
-    const r=target.getBoundingClientRect(), fr=f.getBoundingClientRect();
-    const dx=(r.left+r.width/2)-(fr.left+fr.width/2), dy=(r.top+r.height*.5)-(fr.top+fr.height/2);
+    const tr = target.getBoundingClientRect();
+    const sr = fromEl ? fromEl.getBoundingClientRect() : {left:innerWidth/2-20, top:innerHeight*.78, width:40, height:40};
+    const x0 = sr.left + sr.width*.75, y0 = sr.top + sr.height*.4;
+    const x2 = tr.left + tr.width*.5,  y2 = tr.top + tr.height*.5;
+    const x1 = (x0+x2)/2, y1 = Math.min(y0,y2) - Math.min(130, Math.max(55, Math.abs(x2-x0)*.28));
+    if(fromEl){ fromEl.classList.remove('fire'); void fromEl.offsetWidth; fromEl.classList.add('fire'); }
+    const m = el('div','missile', missileSVG()); document.body.appendChild(m);
     sfx('swoosh');
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{ f.style.transform=`translate(${dx}px,${dy}px) rotate(540deg) scale(.65)`; f.style.opacity='0'; }));
-    setTimeout(()=>{ f.remove(); res({x:r.left+r.width/2, y:r.top+r.height*.5}); }, 520);
+    const dur = 460, t0 = performance.now(); let lastTrail = 0;
+    function step(now){
+      const p = Math.min(1, (now-t0)/dur), u = 1-p;
+      const x = u*u*x0 + 2*u*p*x1 + p*p*x2;
+      const y = u*u*y0 + 2*u*p*y1 + p*p*y2;
+      const dx = 2*u*(x1-x0) + 2*p*(x2-x1), dy = 2*u*(y1-y0) + 2*p*(y2-y1);
+      const ang = Math.atan2(dy, dx)*180/Math.PI;
+      m.style.transform = `translate(${x-29}px,${y-13}px) rotate(${ang}deg)`;
+      if(now - lastTrail > 32){
+        lastTrail = now;
+        const trd = el('div','mtrail'); trd.style.left=(x-6)+'px'; trd.style.top=(y-6)+'px'; document.body.appendChild(trd);
+        requestAnimationFrame(()=>{ trd.style.transform='scale(1.8)'; trd.style.opacity='0'; });
+        setTimeout(()=>trd.remove(), 420);
+      }
+      if(p < 1) requestAnimationFrame(step);
+      else { m.remove(); res({x:x2, y:y2}); }
+    }
+    requestAnimationFrame(step);
+  });
+}
+function showStepChoices(ans, lo, hi, extra, onOk, onHint){
+  R.stepAns = ans;
+  const box = $('#choices'); box.innerHTML='';
+  const showDots = hi<=10;
+  makeOpts(ans, lo, hi, extra).forEach(v=>{
+    const b = el('button','choice', `<span class="n">${v}</span>${showDots?dotsHTML(v):''}`);
+    b.onclick = async ()=>{
+      if(R.locked||b.disabled) return;
+      if(v===ans){
+        R.locked = true; R.stepAns = null; b.classList.add('right'); sfx('ding');
+        await wait(240); R.locked = false; onOk();
+      } else {
+        R.locked = true; const g = gen;
+        b.classList.add('tried'); b.disabled = true;
+        R.combo = 0; if(R.mode==='level') renderProgress();
+        if(R.firstTry){ R.firstTry=false; const L=S.levels[R.li]; L.wrongs[R.q.key]=(L.wrongs[R.q.key]||0)+1; save(); }
+        await triggerPowerUp(g); if(g!==gen) return;
+        if(onHint) await onHint(g); if(g!==gen) return;
+        await play(['again']); if(g!==gen) return;
+        R.locked = false;
+      }
+    };
+    box.appendChild(b);
   });
 }
 
@@ -620,6 +768,7 @@ function antiGuess(ans, lo, hi){
   return [tens[0], ones[0], tens[1], ones[1]].filter(x=>x!==undefined);
 }
 function showChoices(ans, lo, hi, extra){
+  R.stepAns = null;
   const box = $('#choices'); box.innerHTML='';
   const showDots = hi<=10;
   makeOpts(ans, lo, hi, extra).forEach(v=>{
@@ -714,36 +863,78 @@ async function countBase10(rods, cubes, g){
   return g===gen;
 }
 
-/* ========= 回合 ========= */
+/* ========= 回合（小兵波次 -> 关底全身 Boss） ========= */
 let R = null;
 function startLevel(i){
-  R = {mode:'level', li:i, qi:0, combo:0, keys:new Set(), q:null, firstTry:true, locked:false, kpInput:null};
+  R = {mode:'level', li:i, qi:0, combo:0, pwr:0, stepAns:null, keys:new Set(), q:null, firstTry:true, locked:false, kpInput:null};
   $('#sGame').classList.remove('boss-mode'); Boss.stop();
-  const lv=LEVELS[i], tier=mobTier(i);
-  $('#mobAv').className='mob-av'; $('#mobAv').innerHTML=mobSVG(lv, tier);
-  $('#mobName').textContent = lv.mob || lv.name;
-  $('#mobLv').className = 'mob-lv lv'+tier;
-  $('#mobLv').textContent = tier===3?'Lv.3 王者':tier===2?'Lv.2 精英':'Lv.1';
-  show('sGame'); renderProgress(); nextQ();
+  $('#heroSvg').innerHTML = heroSVG();
+  show('sGame'); renderWave(); renderProgress(); nextQ();
+}
+function renderWave(){
+  if(!R || R.mode!=='level') return;
+  const lv = LEVELS[R.li], ws = $('#waveStage'), wt = $('#waveTag');
+  ws.innerHTML = '';
+  const isBossWave = R.qi >= 2;
+  wt.className = 'wave-tag' + (isBossWave ? ' boss' : '');
+  wt.textContent = isBossWave ? `⚠️ 关底 BOSS：${lv.boss}` : `第 1 波：消灭小兵（${Math.min(2,R.qi)}/2）`;
+  if(!isBossWave){
+    for(let k=0;k<2;k++){
+      const dead = k < R.qi, act = k === R.qi;
+      const pwr = act ? R.pwr : 0;
+      const u = el('div','unit'+(act?' active':'')+(dead?' dead':''));
+      u.dataset.unit = 'm'+k;
+      const hp = dead ? 0 : 1;
+      const ptag = pwr>0 ? `<div class="pwr-tag">⚡变强+${pwr}</div>` : '';
+      u.innerHTML = `<div class="u-name">${lv.mob} ${k+1}号</div>`
+        + `<div class="u-hpw"><div class="mhp"><i style="width:${hp*100}%"></i></div><span class="u-hpt">${hp}/1</span></div>`
+        + `<div class="u-body" style="transform:scale(${1+pwr*.09})">${ptag}${bodySVG(lv.mt, lv.mc[0], lv.mc[1], false, pwr, lv.id+'m'+k)}</div>`;
+      ws.appendChild(u);
+    }
+  } else {
+    const left = Math.max(0, QPER - R.qi), tier = mobTier(R.li);
+    const u = el('div','unit is-boss active');
+    u.dataset.unit = 'boss';
+    const ptag = R.pwr>0 ? `<div class="pwr-tag">⚡变强+${R.pwr}</div>` : '';
+    const lvTag = tier===3?'王者':tier===2?'精英':'BOSS';
+    u.innerHTML = `<div class="u-name">👑 ${lv.boss}（${lvTag}）</div>`
+      + `<div class="u-hpw"><div class="mhp${left<=1?' low':''}"><i style="width:${left/3*100}%"></i></div><span class="u-hpt">HP ${left}/3</span></div>`
+      + `<div class="u-body" style="transform:scale(${1+R.pwr*.08})">${ptag}${bodySVG(lv.bt, lv.mc[0], lv.mc[1], true, R.pwr, lv.id+'b')}</div>`;
+    ws.appendChild(u);
+  }
+}
+function activeTargetEl(){
+  if(R.mode==='boss') return $('#bossView');
+  return $('#waveStage .unit.active .u-body') || $('#waveStage');
+}
+async function triggerPowerUp(g){
+  if(R.mode==='boss'){
+    Boss.powerUp(); sfx('shield'); await play(['mob_powerup']);
+  } else {
+    R.pwr = Math.min(2, (R.pwr||0)+1);
+    renderWave();
+    const bd = activeTargetEl();
+    bd.classList.add('powerup','shield');
+    popDmg(bd, `⚡ 变强 +${R.pwr}!`);
+    sfx('shield'); await play(['mob_powerup']);
+  }
+  return g===gen;
 }
 function renderProgress(){
   const p = $('#progress'); p.innerHTML='';
   if(R.mode==='boss'){
-    p.appendChild(el('span','hp-label', R.tier===2?'👑':'🐉'));
-    const hp = el('div','hp','<i></i>'); hp.firstChild.style.width = (R.hp/BOSS_HP*100)+'%'; p.appendChild(hp);
-    p.appendChild(el('span','hp-label', `${R.hp}/${BOSS_HP}`));
+    const sb = STAGE_BOSSES[R.tier] || STAGE_BOSSES[2];
+    p.appendChild(el('span','hp-label', sb.icon));
+    const hp = el('div','hp','<i></i>'); hp.firstChild.style.width = (R.hp/R.maxHp*100)+'%'; p.appendChild(hp);
+    p.appendChild(el('span','hp-label', `${R.hp}/${R.maxHp}`));
     return;
   }
-  const left = Math.max(0, QPER - R.qi);
-  $('#mobHp').classList.toggle('low', left<=2);
-  $('#mobHp i').style.width = (left/QPER*100)+'%';
-  $('#mobHpT').textContent = `HP ${left}/${QPER}`;
   $('#combo').textContent = R.combo>=2 ? `🔥 ${R.combo}连击！` : '';
   for(let i=0;i<QPER;i++) p.appendChild(el('div','pip'+(i<R.qi?' on':'')));
 }
 function nextQ(){
   stopAll(); const g = gen;
-  R.firstTry = true; R.locked = false; R.kpInput = null;
+  R.firstTry = true; R.locked = false; R.kpInput = null; R.stepAns = null;
   $('#eq').className='eq'; $('#eq').textContent=''; $('#logic').className='logic'; $('#logic').textContent='';
   $('#choices').innerHTML=''; $('#stage').innerHTML=''; $('#qtext').textContent='';
   if(R.mode==='boss'){
@@ -757,7 +948,7 @@ function nextQ(){
   SETUP[id](q, g);
 }
 async function onRight(b){
-  R.locked = true; const g = gen;
+  R.locked = true; R.stepAns = null; const g = gen;
   b.classList.add('right');
   if(R.mode==='boss') return bossRight(g);
   if(R.q.onRightExtra) R.q.onRightExtra();
@@ -766,28 +957,35 @@ async function onRight(b){
   if(R.firstTry){ R.combo++; L.right++; L.sr++; L.sw=0; if(L.sr>=5 && L.cur<10){ L.cur=10; L.sr=0; up = LEVELS[R.li].s>=3 || (Number(S.settings.max)>5 && LEVELS[R.li].s===1); } }
   else { R.combo=0; L.sw++; L.sr=0; if(L.sw>=2 && L.cur>5){ L.cur=5; L.sw=0; } }
   save();
-  // 发射炫卡攻击怪兽！
-  const av = $('#mobAv'), pt = await flyTo(av); if(g!==gen) return;
-  const isKO = R.qi + 1 >= QPER;
-  R.qi++; renderProgress();
+  // 发射弯曲轨迹追踪导弹攻击当前怪兽/关底Boss！
+  const tgt = activeTargetEl(), pt = await fireMissile($('#heroPad'), tgt); if(g!==gen) return;
+  const wasMinion = R.qi < 2, isKO = R.qi + 1 >= QPER, brokePwr = R.pwr > 0;
   shakeScreen();
-  av.classList.remove('hit'); void av.offsetWidth; av.classList.add('hit');
-  popDmg(av, R.combo>=3 ? `暴击 -1! 🔥` : `-1 ⚡`);
-  burst(pt.x, pt.y, isKO ? 26 : 14);
+  tgt.classList.remove('hit'); void tgt.offsetWidth; tgt.classList.add('hit');
+  popDmg(tgt, brokePwr ? `破甲暴击 -1! 💥` : R.combo>=3 ? `超级暴击 -1! 🔥` : `-1 🚀`);
+  burst(pt.x, pt.y, (isKO||wasMinion) ? 24 : 14);
   sfx(isKO ? 'ko' : 'hit', R.combo);
+  if(wasMinion || isKO) tgt.classList.add('ko');
+  R.qi++; if(wasMinion) R.pwr = 0;
+  renderProgress();
   if(R.q.eq){ const e=$('#eq'); e.textContent=R.q.eq; e.classList.add('show'); }
   const lg = R.q.logic || (LEVELS[R.li].s>=3 ? logicText(R.q) : '');
   if(lg){ const le=$('#logic'); le.textContent=lg; le.classList.add('show'); }
   if(isKO){
-    flashScreen(); av.classList.add('ko'); koBanner('K.O.! ⚡');
+    flashScreen(); koBanner('BOSS 击破! ⚡');
     await play([R.combo>=4?'en_combo':'en_ko']); if(g!==gen) return;
     await wait(500); if(g!==gen) return;
     return finishRound();
   }
   await play([pick(EN)]); if(g!==gen) return;
-  if(R.q.eq){ await wait(160); if(g!==gen||!R||!R.q) return; await play(R.q.eqKeys); if(g!==gen) return; }
+  if(R.q.eq){ await wait(140); if(g!==gen||!R||!R.q) return; await play(R.q.eqKeys); if(g!==gen) return; }
   if(up){ await play(['levelup']); if(g!==gen) return; }
-  await wait(450); if(g!==gen) return;
+  await wait(350); if(g!==gen) return;
+  renderWave();
+  if(R.qi===2){
+    shakeScreen(); sfx('roar'); koBanner('⚠️ 关底 BOSS 来袭！');
+    await play(['wave_boss']); if(g!==gen) return;
+  }
   nextQ();
 }
 async function onWrong(b){
@@ -795,12 +993,7 @@ async function onWrong(b){
   R.combo = 0; if(R.mode==='level') renderProgress();
   b.classList.add('tried'); b.disabled = true;
   if(R.firstTry){ R.firstTry=false; const L=S.levels[R.li]; L.wrongs[R.q.key]=(L.wrongs[R.q.key]||0)+1; save(); }
-  if(R.mode==='boss'){ Boss.block(); sfx('shield'); await play(['boss_block']); }
-  else {
-    const av=$('#mobAv'); av.classList.remove('shield'); void av.offsetWidth; av.classList.add('shield');
-    sfx('shield'); await play(['together']);
-  }
-  if(g!==gen) return;
+  await triggerPowerUp(g); if(g!==gen) return;
   const lg = R.q.logic || (LEVELS[R.li].s>=3 ? logicText(R.q) : '');
   if(lg){ const le=$('#logic'); le.textContent=lg; le.classList.add('show'); }
   await R.q.hint(g); if(g!==gen) return;
@@ -1078,10 +1271,11 @@ const SETUP = {
   },
   sub20(q, g){
     const bar=el('div','eqbar',`${colorNum(q.a)} <span>-</span> ${colorNum(q.b)} <span>=</span> <span>?</span>`);
+    const pill=el('div','step-pill','第 1 步：把 10 拆开');
     const b10=makeB10(1, q.a-10);
     const btn=el('button','btn actbtn','⚡ 拆开能量条（变成 10 颗）');
     const rod=b10.rods.firstChild; rod.classList.add('tapme');
-    $('#stage').append(bar, b10.wrap, btn);
+    $('#stage').append(bar, pill, b10.wrap, btn);
     let done=false;
     const unpack = async ()=>{
       if(done || R.locked) return; done=true; sfx('swoosh');
@@ -1089,13 +1283,26 @@ const SETUP = {
       const added=[];
       for(let i=0;i<10;i++){ const c=makeCube('borrowed'); b10.cubes.appendChild(c); added.push(c); }
       await play(['b10_borrowed']); if(g!==gen) return;
-      await wait(250); if(g!==gen) return;
-      for(let i=0;i<q.b;i++) added[i].classList.add('cut');
-      sfx('tap');
-      Q('还剩多少？',['b10_left']); showChoices(q.ans, 1, 10);
+      // 不再自动划掉让人数！先让孩子算 10 - b = ?
+      const rem10 = 10 - q.b;
+      pill.textContent = `先从 10 里减掉 ${q.b}：10 - ${q.b} = ?`;
+      Q(`先从 10 里面减掉 ${q.b}，还剩几？`,['step_p10_a']);
+      showStepChoices(rem10, 1, 9, null, async ()=>{
+        if(g!==gen) return;
+        for(let i=0;i<q.b;i++) added[i].classList.add('cut');
+        sfx('tap');
+        pill.textContent = `10 - ${q.b} = ${rem10}，再加上原来的 ${q.a-10}！`;
+        Q(`剩下的 ${rem10} 加上原来的 ${q.a-10}，一共剩几？`,['step_p10_b']);
+        showChoices(q.ans, 1, 10);
+      }, async g=>{
+        for(let i=0;i<q.b;i++) added[i].classList.add('cut');
+        await countAlong(added.slice(q.b), g);
+        for(let i=0;i<q.b;i++) added[i].classList.remove('cut');
+      });
     };
     rod.onclick = unpack; btn.onclick = unpack;
     q.eq = `${q.a} - ${q.b} = ${q.ans}`; q.eqKeys = eqKeys(q.a,'-',q.b,q.ans);
+    q.logic = `破十法：10 - ${q.b} = ${10-q.b}，${10-q.b} + ${q.a-10} = ${q.ans}`;
     Q('个位不够减！点一下能量条，把它拆开！',['b10_borrow']);
     q.hint = async g => { await countBase10(b10.rods, b10.cubes, g); };
   },
@@ -1191,68 +1398,153 @@ const SETUP = {
 };
 
 function setupB10Simple(q, g, hi){
-  const bar=el('div','eqbar',`${colorNum(q.a)} <span>${q.op}</span> ${colorNum(q.b)} <span>=</span> <span>?</span>`);
   const at=Math.floor(q.a/10), au=q.a%10, bt=Math.floor(q.b/10), bu=q.b%10;
-  const b10 = q.op==='+' ? makeB10(at, au, bt, bu) : makeB10(at, au);
-  $('#stage').append(bar, b10.wrap);
-  const extras=antiGuess(q.ans, 1, hi);
   q.eq = `${q.a} ${q.op} ${q.b} = ${q.ans}`; q.eqKeys = eqKeys(q.a,q.op,q.b,q.ans);
-  if(q.op==='+'){
-    Q('现在一共有多少？',['b10_howmany']); showChoices(q.ans, 1, hi, extras);
-  } else {
-    (async()=>{
-      await wait(450); if(g!==gen) return;
-      const rs=[...b10.rods.children], cs=[...b10.cubes.children];
-      for(let i=rs.length-bt;i<rs.length;i++) rs[i].classList.add('cut');
-      for(let i=cs.length-bu;i<cs.length;i++) cs[i].classList.add('cut');
-      sfx('swoosh');
-      Q('还剩多少？',['b10_left']); showChoices(q.ans, 1, hi, extras);
-    })();
+  // 进阶（连对5题升阶后）直接撤掉能量条支架，纯心算！答错再展开
+  if(q.mx > 5 && R.mode==='level'){
+    const box=el('div','bigeq',`<span>${colorNum(q.a)}</span><span>${q.op}</span><span>${colorNum(q.b)}</span><span>=</span><span class="cardback">?</span>`);
+    $('#stage').appendChild(box);
+    Q('心里先算十位、再算个位，等于几？',['eq_q']);
+    showChoices(q.ans, 1, hi, antiGuess(q.ans,1,hi));
+    let hintB10=null;
+    q.hint = async g => {
+      await play(['b10_eq_hint']); if(g!==gen) return;
+      if(!hintB10){
+        hintB10 = makeB10(Math.floor(q.ans/10), q.ans%10);
+        if(q.op==='-'){ for(let i=0;i<bt;i++) hintB10.rods.appendChild(makeRod('cut')); for(let i=0;i<bu;i++) hintB10.cubes.appendChild(makeCube('cut')); }
+        $('#stage').appendChild(hintB10.wrap);
+      }
+      await countBase10(hintB10.rods, hintB10.cubes, g);
+    };
+    q.onRightExtra = ()=>{ const cb=box.querySelector('.cardback'); cb.textContent=q.ans; cb.classList.add('flip'); };
+    return;
   }
-  q.hint = async g => { await countBase10(b10.rods, b10.cubes, g); };
+  // 初级：绝不提前划掉减数！按“十位 → 个位”两步锁敌推理（如果减/加的是一位数则直接算个位）
+  const resT = q.op==='+' ? (at+bt)*10 : (at-bt)*10;
+  const resU = q.op==='+' ? (au+bu) : (au-bu);
+  const bar=el('div','eqbar',`${colorNum(q.a)} <span>${q.op}</span> ${colorNum(q.b)} <span>=</span> <span id="ansLock">?</span>`);
+  const pill=el('div','step-pill','');
+  const b10 = q.op==='+' ? makeB10(at, au, bt, bu) : makeB10(at, au);
+  $('#stage').append(bar, pill, b10.wrap);
+  const askOnes = ()=>{
+    b10.tc.classList.remove('focus'); b10.oc.classList.add('focus');
+    $('#ansLock').innerHTML = `<span class="tcol">${resT/10}</span><span style="opacity:.5">?</span>`;
+    pill.textContent = bt===0 ? `十位不变是 ${resT}！算个位：${au} ${q.op} ${bu} = ?` : `十位=${resT}！第 2 步（算个位）：${au} ${q.op} ${bu} = ?`;
+    Q(q.op==='+'?`算个位：${au} + ${bu} 是几？`:`算个位：${au} - ${bu} 还剩几？`, [q.op==='+'?'step_ones_add':'step_ones_sub']);
+    const uAns = resU;
+    R.stepAns = uAns;
+    const box = $('#choices'); box.innerHTML='';
+    makeOpts(uAns, 0, 9).forEach(v=>{
+      const b = el('button','choice', `<span class="n">${v}</span>${dotsHTML(v)}`);
+      b.onclick = ()=>{
+        if(R.locked||b.disabled) return;
+        if(v===uAns){
+          if(q.op==='-'){ const cs=[...b10.cubes.children]; for(let i=cs.length-bu;i<cs.length;i++) cs[i].classList.add('cut'); }
+          $('#ansLock').innerHTML = colorNum(q.ans);
+          onRight(b);
+        } else onWrong(b);
+      };
+      box.appendChild(b);
+    });
+    q.hint = async g => {
+      if(q.op==='-'){
+        const cs=[...b10.cubes.children]; for(let i=cs.length-bu;i<cs.length;i++) cs[i].classList.add('cut');
+        await countAlong(cs.slice(0, au-bu), g);
+        for(let i=cs.length-bu;i<cs.length;i++) cs[i].classList.remove('cut');
+      } else { await countAlong([...b10.cubes.children], g); }
+    };
+  };
+  if(bt===0){ askOnes(); return; }
+  b10.tc.classList.add('focus');
+  pill.textContent = `第 1 步（算十位）：${at*10} ${q.op} ${bt*10} = ?`;
+  const tOpts = [resT-20,resT-10,resT+10,resT+20].filter(x=>x>=10&&x<=hi);
+  Q(q.op==='+'?`先算十位：${at*10} + ${bt*10} 是多少？`:`先算十位：${at*10} - ${bt*10} 还剩多少？`, [q.op==='+'?'step_tens_add':'step_tens_sub']);
+  showStepChoices(resT, 10, hi, tOpts, async ()=>{
+    if(g!==gen) return;
+    if(q.op==='-'){ const rs=[...b10.rods.children]; for(let i=rs.length-bt;i<rs.length;i++) rs[i].classList.add('cut'); }
+    askOnes();
+  }, async g=>{
+    if(q.op==='-'){
+      const rs=[...b10.rods.children]; for(let i=rs.length-bt;i<rs.length;i++) rs[i].classList.add('cut');
+      await countBase10(b10.rods, el('div'), g);
+      for(let i=rs.length-bt;i<rs.length;i++) rs[i].classList.remove('cut');
+    } else { await countBase10(b10.rods, el('div'), g); }
+  });
 }
 
 function setupB10Carry(q, g, hi){
-  const bar=el('div','eqbar',`${colorNum(q.a)} <span>+</span> ${colorNum(q.b)} <span>=</span> <span>?</span>`);
-  const at=Math.floor(q.a/10), au=q.a%10, bt=Math.floor(q.b/10), bu=q.b%10;
+  const at=Math.floor(q.a/10), au=q.a%10, bt=Math.floor(q.b/10), bu=q.b%10, uSum=au+bu, remU=uSum-10, resT=(at+bt+1)*10;
+  const bar=el('div','eqbar',`${colorNum(q.a)} <span>+</span> ${colorNum(q.b)} <span>=</span> <span id="ansLock">?</span>`);
+  const pill=el('div','step-pill',`第 1 步（算个位）：${au} + ${bu} = ?`);
   const b10=makeB10(at, au, bt, bu);
-  const btn=el('button','btn actbtn','⚡ 把 10 颗合成 1 条能量条');
-  $('#stage').append(bar, b10.wrap, btn);
-  let done=false;
-  btn.onclick = async ()=>{
-    if(done || R.locked) return; done=true; sfx('swoosh');
-    btn.remove();
-    const cs=[...b10.cubes.children];
-    for(let i=0;i<10 && i<cs.length;i++) cs[i].remove();
-    b10.rods.appendChild(makeRod('newrod'));
-    await play([q.ans===100?'b10_hundred':'b10_carried']); if(g!==gen) return;
-    Q('现在一共有多少？',['b10_howmany']); showChoices(q.ans, 10, hi, antiGuess(q.ans,10,hi));
-  };
+  b10.oc.classList.add('focus');
+  $('#stage').append(bar, pill, b10.wrap);
   q.eq = `${q.a} + ${q.b} = ${q.ans}`; q.eqKeys = eqKeys(q.a,'+',q.b,q.ans);
-  Q('个位满十啦！点按钮把十颗合成一条！',['b10_carry']);
-  q.hint = async g => { await countBase10(b10.rods, b10.cubes, g); };
+  // 第 1 步：孩子自己算出个位 au + bu = uSum（满10！）
+  Q(`先算个位：${au} + ${bu} 等于几？`,['step_carry_ones']);
+  showStepChoices(uSum, 10, 18, [uSum-1,uSum+1,uSum-2,uSum+2], async ()=>{
+    if(g!==gen) return;
+    // 满 10 自动合体进 1 条！
+    sfx('swoosh');
+    const cs=[...b10.cubes.children]; for(let i=0;i<10&&i<cs.length;i++) cs[i].remove();
+    b10.rods.appendChild(makeRod('newrod'));
+    b10.oc.classList.remove('focus'); b10.tc.classList.add('focus');
+    $('#ansLock').innerHTML = `<span style="opacity:.5">?</span><span class="ocol">${remU}</span>`;
+    await play([q.ans===100?'b10_hundred':'b10_carried']); if(g!==gen) return;
+    // 第 2 步：算出加上进位 1 条后的十位（直接锁定最终答案！）
+    pill.textContent = `满 10 进 1 条留 ${remU}！第 2 步：${resT} + ${remU} 一共是多少？`;
+    Q(`满十进一条！现在一共有多少？`,['step_carry_tens']);
+    R.stepAns = null;
+    showChoices(q.ans, 10, hi, antiGuess(q.ans,10,hi));
+    q.hint = async g => { await countBase10(b10.rods, b10.cubes, g); };
+  }, async g => { await countAlong([...b10.cubes.children], g); });
 }
 
 function setupB10Borrow(q, g, hi){
-  const bar=el('div','eqbar',`${colorNum(q.a)} <span>-</span> ${colorNum(q.b)} <span>=</span> <span>?</span>`);
-  const at=Math.floor(q.a/10), au=q.a%10, bt=Math.floor(q.b/10), bu=q.b%10;
+  const at=Math.floor(q.a/10), au=q.a%10, bt=Math.floor(q.b/10), bu=q.b%10, uRes=au+10-bu, tRes=(at-1-bt)*10;
+  const bar=el('div','eqbar',`${colorNum(q.a)} <span>-</span> ${colorNum(q.b)} <span>=</span> <span id="ansLock">?</span>`);
+  const pill=el('div','step-pill',`个位 ${au} 不够减 ${bu}，先拆 1 条十！`);
   const b10=makeB10(at, au);
   const btn=el('button','btn actbtn','⚡ 拆开 1 条能量条（变成 10 颗）');
   const lastRod=b10.rods.lastChild; lastRod.classList.add('tapme');
-  $('#stage').append(bar, b10.wrap, btn);
+  $('#stage').append(bar, pill, b10.wrap, btn);
   let done=false;
   const unpack = async ()=>{
     if(done || R.locked) return; done=true; sfx('swoosh');
     btn.remove(); lastRod.remove();
     const added=[];
     for(let i=0;i<10;i++){ const c=makeCube('borrowed'); b10.cubes.appendChild(c); added.push(c); }
+    b10.oc.classList.add('focus');
     await play(['b10_borrowed']); if(g!==gen) return;
-    await wait(300); if(g!==gen) return;
-    const rs=[...b10.rods.children];
-    for(let i=rs.length-bt;i<rs.length;i++) rs[i].classList.add('cut');
-    for(let i=0;i<bu;i++) added[i].classList.add('cut');
-    sfx('tap');
-    Q('还剩多少？',['b10_left']); showChoices(q.ans, 1, hi, antiGuess(q.ans,1,hi));
+    // 绝不提前划掉让人数！先让孩子算借位后的个位 (au+10) - bu
+    pill.textContent = `第 1 步（借十算个位）：${au+10} - ${bu} = ?`;
+    Q(`借了十！先算个位：${au+10} - ${bu} 剩几？`,['step_borrow_ones']);
+    showStepChoices(uRes, 1, 9, null, async ()=>{
+      if(g!==gen) return;
+      for(let i=0;i<bu;i++) added[i].classList.add('cut');
+      sfx('tap');
+      b10.oc.classList.remove('focus'); b10.tc.classList.add('focus');
+      $('#ansLock').innerHTML = `<span style="opacity:.5">?</span><span class="ocol">${uRes}</span>`;
+      if(bt===0){
+        pill.textContent = `个位剩 ${uRes}，十位剩 ${tRes}，合起来是多少？`;
+        Q('还剩多少？',['b10_left']);
+        R.stepAns = null; showChoices(q.ans, 1, hi, antiGuess(q.ans,1,hi));
+      } else {
+        pill.textContent = `个位=${uRes}！第 2 步（算十位）：${(at-1)*10} - ${bt*10} = ?，合起来是多少？`;
+        Q(`借走一条还剩 ${(at-1)*10}，减去 ${bt*10}，一共剩多少？`,['step_borrow_tens']);
+        R.stepAns = null;
+        showChoices(q.ans, 1, hi, antiGuess(q.ans,1,hi));
+      }
+      q.hint = async g => {
+        const rs=[...b10.rods.children]; for(let i=rs.length-bt;i<rs.length;i++) rs[i].classList.add('cut');
+        await countBase10(b10.rods, b10.cubes, g);
+        for(let i=rs.length-bt;i<rs.length;i++) rs[i].classList.remove('cut');
+      };
+    }, async g => {
+      for(let i=0;i<bu;i++) added[i].classList.add('cut');
+      await countAlong([...b10.cubes.querySelectorAll('.cube:not(.cut)')], g);
+      for(let i=0;i<bu;i++) added[i].classList.remove('cut');
+    });
   };
   lastRod.onclick = unpack; btn.onclick = unpack;
   q.eq = `${q.a} - ${q.b} = ${q.ans}`; q.eqKeys = eqKeys(q.a,'-',q.b,q.ans);
@@ -1260,19 +1552,25 @@ function setupB10Borrow(q, g, hi){
   q.hint = async g => { await countBase10(b10.rods, b10.cubes, g); };
 }
 
-/* ========= 3D 大 Boss：混沌魔龙 & 烈焰百数龙王 ========= */
+/* ========= 3D 五大魔王 + 终极小兵军团三维战场 ========= */
 const Boss = (function(){
-  let ok=false, tried=false, R3, scene, cam, grp, head, wings=[], crystals=[], bodyMats=[], eyeMat, hornMat, ringMat, shield, hitRing, coreCtx, coreTex, stars, parts=null, hitParts=null, raf=0, running=false, last=0, t=0, coreT=0;
+  let ok=false, tried=false, R3, scene, cam, grp, head, wings=[], crystals=[], bodyMats=[], eyeMat, hornMat, ringMat, shield, hitRing, coreCtx, coreTex, stars, parts=null, hitParts=null, arenaGrp=null, army=[], missiles3d=[], raf=0, running=false, last=0, t=0, coreT=0;
   let st = {};
-  const CRYS1 = [0x30e0ff,0xff3cf0], CRYS2 = [0xffd76a,0xff5a2b];
+  const THEMES = {
+    1:{body:0x1b3a6b,wing:0x2d7dd2,we:0x0a2540,eye:0x7ee8a2,horn:0x7fdcff,ring:0x30e0ff,crys:[0x30e0ff,0x7ee8a2],core:'#30e0ff',num:()=>rand(1,10)},
+    2:{body:0x2a1846,wing:0x4b2a7a,we:0x1a0830,eye:0xffe14a,horn:0xd8d0ff,ring:0xff3cf0,crys:[0x30e0ff,0xff3cf0],core:'#30e0ff',num:()=>rand(0,9)},
+    3:{body:0x522112,wing:0xc44900,we:0x3d1100,eye:0xffe14a,horn:0xff9f43,ring:0xff7b29,crys:[0xff7b29,0xffd76a],core:'#ff8c30',num:()=>rand(10,50)},
+    4:{body:0x661a24,wing:0xb84318,we:0x3a1000,eye:0x7fdcff,horn:0xffd76a,ring:0xffd76a,crys:[0xffd76a,0xff5a2b],core:'#ffb830',num:()=>rand(10,99)},
+    5:{body:0x3d0c45,wing:0xd4af37,we:0x4a2a00,eye:0xff2a6d,horn:0xffd76a,ring:0xffd76a,crys:[0xffd76a,0x00f5d4],core:'#ffd76a',num:()=>100}
+  };
   function drawCore(n){
-    const x=coreCtx; x.clearRect(0,0,128,128);
+    const x=coreCtx, th=THEMES[st.tier]||THEMES[2]; x.clearRect(0,0,128,128);
     const gr=x.createRadialGradient(64,64,6,64,64,64);
     gr.addColorStop(0,st.angry?'#ffd0d0':'#ffffff');
-    gr.addColorStop(.45,st.angry?'#ff3030':(st.tier===2?'#ffb830':'#30e0ff'));
+    gr.addColorStop(.45,st.angry?'#ff3030':th.core);
     gr.addColorStop(1,'rgba(0,0,0,0)');
     x.fillStyle=gr; x.beginPath(); x.arc(64,64,64,0,Math.PI*2); x.fill();
-    x.fillStyle='#1b0a3a'; x.font=`bold ${String(n).length>1?52:70}px sans-serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(String(n),64,68);
+    x.fillStyle='#1b0a3a'; x.font=`bold ${String(n).length>2?40:String(n).length>1?52:70}px sans-serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(String(n),64,68);
     coreTex.needsUpdate=true;
   }
   function build(){
@@ -1281,18 +1579,45 @@ const Boss = (function(){
     try{ R3=new THREE.WebGLRenderer({antialias:true,alpha:true}); }catch(e){ return false; }
     R3.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
     scene=new THREE.Scene();
-    cam=new THREE.PerspectiveCamera(38,1,.1,100); cam.position.set(0,1.0,6.4); cam.lookAt(0,.6,0);
-    scene.add(new THREE.AmbientLight(0x8080c0,.9));
-    const d=new THREE.DirectionalLight(0xffffff,.9); d.position.set(3,5,4); scene.add(d);
-    const p1=new THREE.PointLight(0xff3cf0,1.5,20); p1.position.set(-3,2,3); scene.add(p1);
-    const p2=new THREE.PointLight(0x30e0ff,1.5,20); p2.position.set(3,1,3); scene.add(p2);
+    cam=new THREE.PerspectiveCamera(40,1,.1,120); cam.position.set(0,1.0,6.4); cam.lookAt(0,.6,0);
+    scene.add(new THREE.AmbientLight(0x8888cc,.95));
+    const d=new THREE.DirectionalLight(0xffffff,.95); d.position.set(3,6,4); scene.add(d);
+    const p1=new THREE.PointLight(0xff3cf0,1.5,24); p1.position.set(-4,3,3); scene.add(p1);
+    const p2=new THREE.PointLight(0x30e0ff,1.5,24); p2.position.set(4,2,3); scene.add(p2);
     const sg=new THREE.BufferGeometry(), arr=new Float32Array(700*3);
-    for(let i=0;i<700;i++){ arr[i*3]=(Math.random()-.5)*44; arr[i*3+1]=(Math.random()-.25)*22; arr[i*3+2]=-6-Math.random()*22; }
+    for(let i=0;i<700;i++){ arr[i*3]=(Math.random()-.5)*46; arr[i*3+1]=(Math.random()-.25)*22; arr[i*3+2]=-6-Math.random()*24; }
     sg.setAttribute('position',new THREE.BufferAttribute(arr,3));
     stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.09})); scene.add(stars);
-    ringMat=new THREE.MeshBasicMaterial({color:0x30e0ff,transparent:true,opacity:.45,side:THREE.DoubleSide});
-    const ring=new THREE.Mesh(new THREE.RingGeometry(1.6,1.95,56),ringMat);
+    ringMat=new THREE.MeshBasicMaterial({color:0x30e0ff,transparent:true,opacity:.5,side:THREE.DoubleSide});
+    const ring=new THREE.Mesh(new THREE.RingGeometry(1.6,1.98,56),ringMat);
     ring.rotation.x=-Math.PI/2; ring.position.y=-1.5; scene.add(ring);
+    // 终极三维战场地图（仅 tier===5 显示）：发光网格地面 + 4座能量水晶塔 + 8只3D炫卡小兵军团！
+    arenaGrp=new THREE.Group(); arenaGrp.visible=false; scene.add(arenaGrp);
+    const grid=new THREE.GridHelper(18, 18, 0xffd76a, 0x3b4d8a); grid.position.y=-1.52; arenaGrp.add(grid);
+    const outerRing=new THREE.Mesh(new THREE.RingGeometry(4.4,4.65,64),new THREE.MeshBasicMaterial({color:0x7fdcff,transparent:true,opacity:.55,side:THREE.DoubleSide}));
+    outerRing.rotation.x=-Math.PI/2; outerRing.position.y=-1.49; arenaGrp.add(outerRing);
+    [[-5.2,-3.2],[5.2,-3.2],[-5.8,2.2],[5.8,2.2]].forEach(([px,pz])=>{
+      const tw=new THREE.Mesh(new THREE.CylinderGeometry(.25,.42,2.4,6),new THREE.MeshStandardMaterial({color:0x28356b,flatShading:true}));
+      tw.position.set(px,-.3,pz); arenaGrp.add(tw);
+      const top=new THREE.Mesh(new THREE.OctahedronGeometry(.4,0),new THREE.MeshStandardMaterial({color:0x7fdcff,emissive:0x30e0ff,emissiveIntensity:.9,flatShading:true}));
+      top.position.set(px,1.2,pz); arenaGrp.add(top);
+    });
+    const mCols=[0x3b82f6,0xff5a2b,0x2ec4b6,0xffbe0b,0xc77dff,0x7ee8a2,0xf72585,0x38b000];
+    for(let i=0;i<8;i++){
+      const ang = Math.PI*.16 + (i/7)*Math.PI*.68, rad = 3.85;
+      const mg = new THREE.Group();
+      const bm = new THREE.MeshStandardMaterial({color:mCols[i],flatShading:true,roughness:.35,metalness:.4});
+      const torso=new THREE.Mesh(new THREE.BoxGeometry(.5,.55,.36),bm); torso.position.y=.45; mg.add(torso);
+      const hd=new THREE.Mesh(new THREE.BoxGeometry(.42,.36,.36),bm); hd.position.y=.92; mg.add(hd);
+      const em=new THREE.MeshBasicMaterial({color:0xffe14a});
+      [-.1,.1].forEach(ex=>{ const ey=new THREE.Mesh(new THREE.SphereGeometry(.055,8,8),em); ey.position.set(ex,.94,.19); mg.add(ey); });
+      [-.15,.15].forEach(lx=>{ const leg=new THREE.Mesh(new THREE.BoxGeometry(.15,.32,.18),bm); leg.position.set(lx,.14,0); mg.add(leg); });
+      [-.34,.34].forEach(ax=>{ const arm=new THREE.Mesh(new THREE.BoxGeometry(.14,.36,.16),bm); arm.position.set(ax,.5,.06); mg.add(arm); });
+      const pod=new THREE.Mesh(new THREE.ConeGeometry(.1,.3,6),new THREE.MeshBasicMaterial({color:0xffd76a})); pod.rotation.x=Math.PI/2; pod.position.set(.34,.75,.15); mg.add(pod);
+      const px = Math.cos(ang)*rad, pz = Math.sin(ang)*rad;
+      mg.position.set(px, -1.5, pz); mg.lookAt(0, -1.2, 0);
+      arenaGrp.add(mg); army.push({g:mg, baseY:-1.5, ph:i*.8, jump:0});
+    }
     grp=new THREE.Group(); scene.add(grp);
     const mat=()=>{ const m=new THREE.MeshStandardMaterial({color:0x2a1846,roughness:.35,metalness:.55,flatShading:true}); bodyMats.push(m); return m; };
     const body=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),mat()); body.scale.set(1,1.15,.9); grp.add(body);
@@ -1307,11 +1632,11 @@ const Boss = (function(){
     hornMat=new THREE.MeshStandardMaterial({color:0xd8d0ff,flatShading:true,roughness:.3,metalness:.3});
     [-1,1].forEach(s=>{
       const e=new THREE.Mesh(new THREE.SphereGeometry(.1,12,12),eyeMat); e.position.set(.24*s,.12,.43); head.add(e);
-      const h=new THREE.Mesh(new THREE.ConeGeometry(.09,.8,6),hornMat); h.position.set(.3*s,.58,-.12); h.rotation.set(-.55,0,-.55*s); head.add(h);
+      const h=new THREE.Mesh(new THREE.ConeGeometry(.09,.85,6),hornMat); h.position.set(.3*s,.58,-.12); h.rotation.set(-.55,0,-.55*s); head.add(h);
       const arm=new THREE.Mesh(new THREE.ConeGeometry(.15,.65,5),mat()); arm.position.set(.88*s,-.25,.35); arm.rotation.set(.7,0,.5*s); grp.add(arm);
     });
     for(let i=0;i<16;i++){
-      const col=CRYS1[i%2], m=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.8,flatShading:true,roughness:.2});
+      const m=new THREE.MeshStandardMaterial({color:0x30e0ff,emissive:0x30e0ff,emissiveIntensity:.8,flatShading:true,roughness:.2});
       const c=new THREE.Mesh(new THREE.ConeGeometry(.11,.6,5),m);
       const th=Math.PI*.15+Math.random()*Math.PI*1.7, ph=.15+Math.random()*1.1;
       const dir=new THREE.Vector3(Math.sin(ph)*Math.cos(th), Math.cos(ph)*1.1, -Math.abs(Math.sin(ph)*Math.sin(th))*.9 - .1).normalize();
@@ -1341,28 +1666,49 @@ const Boss = (function(){
   }
   function resize(){ const h=$('#bossView'), w=h.clientWidth||600, hh=h.clientHeight||300; R3.setSize(w,hh,false); cam.aspect=w/hh; cam.updateProjectionMatrix(); }
   function reset(tier){
-    st={tier:tier||1,hit:0,block:0,dying:0,angry:false,intro:0,userRot:0,cb:null};
-    const is2 = st.tier===2, crys = is2?CRYS2:CRYS1;
-    bodyMats.forEach(m=>{ m.color.setHex(is2?0x661a24:0x2a1846); m.emissive.setHex(0x000000); });
-    eyeMat.color.setHex(is2?0x7fdcff:0xffe14a);
-    hornMat.color.setHex(is2?0xffd76a:0xd8d0ff);
-    ringMat.color.setHex(is2?0xffd76a:0x30e0ff);
-    wings.forEach(w=>{ w.mat.color.setHex(is2?0xb84318:0x4b2a7a); w.mat.emissive.setHex(is2?0x3a1000:0x1a0830); });
-    crystals.forEach((c,i)=>{ c.material.color.setHex(crys[i%2]); c.material.emissive.setHex(crys[i%2]); });
+    st={tier:tier||2,hit:0,block:0,dying:0,pwr:0,angry:false,intro:0,userRot:0,cb:null,celebrate:false};
+    const th = THEMES[st.tier]||THEMES[2], isArmy = st.tier===5;
+    arenaGrp.visible = isArmy;
+    if(isArmy){ cam.position.set(0,3.1,8.8); cam.lookAt(0,.2,0); }
+    else { cam.position.set(0,1.0,6.4); cam.lookAt(0,.6,0); }
+    bodyMats.forEach(m=>{ m.color.setHex(th.body); m.emissive.setHex(0x000000); });
+    eyeMat.color.setHex(th.eye); hornMat.color.setHex(th.horn); ringMat.color.setHex(th.ring);
+    wings.forEach(w=>{ w.mat.color.setHex(th.wing); w.mat.emissive.setHex(th.we); });
+    crystals.forEach((c,i)=>{ c.material.color.setHex(th.crys[i%2]); c.material.emissive.setHex(th.crys[i%2]); });
     if(parts){ scene.remove(parts); parts=null; }
     if(hitParts){ scene.remove(hitParts); hitParts=null; }
+    missiles3d.forEach(m=>scene.remove(m.mesh)); missiles3d=[];
     if(hitRing) hitRing.visible=false;
     grp.visible=true; grp.position.set(0,0,-18); grp.scale.setScalar(.4); grp.rotation.set(0,0,0);
-    drawCore(is2?88:7);
+    drawCore(th.num());
   }
   function loop(now){
     if(!running) return;
     raf=requestAnimationFrame(loop);
     const dt=Math.min(.05,(now-last)/1000); last=now; t+=dt;
-    const sp=st.angry?1.8:1;
-    if(st.intro<1){ st.intro=Math.min(1,st.intro+dt/1.8); const e=1-Math.pow(1-st.intro,3); grp.position.z=-18*(1-e); grp.scale.setScalar(.4+.6*e); }
+    const sp=st.angry?1.8:1, baseS = (st.tier===5?1.18:1) * (1 + st.pwr*.08);
+    if(st.intro<1){ st.intro=Math.min(1,st.intro+dt/1.6); const e=1-Math.pow(1-st.intro,3); grp.position.z=-18*(1-e); grp.scale.setScalar(.4+(baseS-.4)*e); }
+    else { grp.scale.setScalar(baseS); }
     grp.position.y=Math.sin(t*1.4*sp)*.15;
     grp.rotation.y=Math.sin(t*.35)*.45+st.userRot;
+    if(arenaGrp.visible){
+      arenaGrp.rotation.y = st.userRot * .5;
+      army.forEach(a=>{
+        if(a.jump>0) a.jump=Math.max(0,a.jump-dt*3.2);
+        const hop = st.celebrate ? Math.abs(Math.sin(t*7+a.ph))*.75 : Math.abs(Math.sin(t*2.4+a.ph))*.12 + Math.sin(a.jump*Math.PI)*.7;
+        a.g.position.y = a.baseY + hop;
+      });
+    }
+    for(let i=missiles3d.length-1;i>=0;i--){
+      const m=missiles3d[i]; m.p += dt*2.3;
+      const p=Math.min(1,m.p), u=1-p;
+      m.mesh.position.set(
+        u*u*m.p0.x + 2*u*p*m.p1.x + p*p*m.p2.x,
+        u*u*m.p0.y + 2*u*p*m.p1.y + p*p*m.p2.y,
+        u*u*m.p0.z + 2*u*p*m.p1.z + p*p*m.p2.z
+      );
+      if(m.p>=1){ scene.remove(m.mesh); missiles3d.splice(i,1); }
+    }
     head.rotation.x=Math.sin(t*1.1)*.08;
     wings.forEach(w=>{ w.piv.rotation.z=w.s*Math.sin(t*3*sp)*.38; w.piv.rotation.y=-w.s*.45; });
     crystals.forEach((c,i)=>{ c.material.emissiveIntensity=.55+.45*Math.sin(t*2.2+i); });
@@ -1374,6 +1720,7 @@ const Boss = (function(){
     } else {
       grp.rotation.x=0; grp.position.x=0; if(hitRing) hitRing.visible=false;
       if(st.angry) bodyMats.forEach(m=>m.emissive.setRGB(.22+.1*Math.sin(t*6),0,0));
+      else if(st.pwr>0) bodyMats.forEach(m=>m.emissive.setRGB(.14*st.pwr,0,.18*st.pwr));
     }
     if(st.dying>0){
       st.dying=Math.max(0,st.dying-dt);
@@ -1387,8 +1734,8 @@ const Boss = (function(){
       p.needsUpdate=true; hitParts.material.opacity-=dt*2.2;
       if(hitParts.material.opacity<=0){ scene.remove(hitParts); hitParts=null; }
     }
-    if(st.block>0){ st.block=Math.max(0,st.block-dt*.8); shield.material.opacity=Math.min(.7,st.block); shield.rotation.y+=dt*2; shield.visible=true; } else shield.visible=false;
-    coreT+=dt; if(coreT>.45){ coreT=0; drawCore(st.tier===2?rand(10,99):rand(0,9)); }
+    if(st.block>0){ st.block=Math.max(0,st.block-dt*.8); shield.material.opacity=Math.min(.75,st.block); shield.rotation.y+=dt*2; shield.visible=true; } else shield.visible=false;
+    coreT+=dt; if(coreT>.45){ coreT=0; drawCore((THEMES[st.tier]||THEMES[2]).num()); }
     stars.rotation.y+=dt*.01;
     if(parts){
       const p=parts.geometry.attributes.position, v=parts.userData.v;
@@ -1399,14 +1746,14 @@ const Boss = (function(){
     R3.render(scene,cam);
   }
   function spawnBossExplosion(){
-    flashScreen(); koBanner('大魔王击破！🏆');
-    grp.visible=false;
-    const n=800, g=new THREE.BufferGeometry(), a=new Float32Array(n*3), cols=new Float32Array(n*3), v=[];
-    const cA = st.tier===2 ? [1,.84,.35] : [.2,.9,1], cB = st.tier===2 ? [1,.3,.15] : [1,.25,.95];
+    flashScreen(); koBanner(st.tier===5?'全军胜利！宇宙总冠军！🏆':'大魔王击破！🏆');
+    grp.visible=false; st.celebrate=true;
+    const n=st.tier===5?1000:800, g=new THREE.BufferGeometry(), a=new Float32Array(n*3), cols=new Float32Array(n*3), v=[];
+    const cA = st.tier>=4 ? [1,.84,.35] : [.2,.9,1], cB = st.tier>=3 ? [1,.3,.15] : [1,.25,.95];
     for(let i=0;i<n;i++){
       a[i*3]=(Math.random()-.5)*1.6; a[i*3+1]=(Math.random()-.3)*2; a[i*3+2]=grp.position.z+(Math.random()-.5);
       const cc = i%2 ? cA : cB; cols[i*3]=cc[0]; cols[i*3+1]=cc[1]; cols[i*3+2]=cc[2];
-      const th=Math.random()*Math.PI*2, ph=Math.random()*Math.PI, s=2.5+Math.random()*5.5;
+      const th=Math.random()*Math.PI*2, ph=Math.random()*Math.PI, s=2.5+Math.random()*5.8;
       v.push([Math.sin(ph)*Math.cos(th)*s, Math.cos(ph)*s+1.2, Math.sin(ph)*Math.sin(th)*s]);
     }
     g.setAttribute('position',new THREE.BufferAttribute(a,3));
@@ -1417,21 +1764,39 @@ const Boss = (function(){
   return {
     start(tier){
       const host=$('#bossView'); host.innerHTML='';
-      if(!ok && (tried || !build())){ host.innerHTML=`<div class="boss2d" id="boss2d">${tier===2?'👑🐉':'🐉'}</div>`; return false; }
+      if(!ok && (tried || !build())){ host.innerHTML=`<div class="boss2d" id="boss2d">${(STAGE_BOSSES[tier]||STAGE_BOSSES[2]).icon}🐉</div>`; return false; }
       host.appendChild(R3.domElement); resize(); reset(tier);
       running=true; last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); return true;
     },
     stop(){ running=false; cancelAnimationFrame(raf); },
+    volley(){
+      if(!(ok&&running&&st.tier===5)) return Promise.resolve();
+      sfx('swoosh');
+      const gMat = new THREE.MeshBasicMaterial({color:0xffd76a});
+      army.forEach(a=>{
+        a.jump = 1;
+        const wp = new THREE.Vector3(); a.g.getWorldPosition(wp); wp.y += .85;
+        const mesh = new THREE.Mesh(new THREE.SphereGeometry(.16,10,10), gMat);
+        mesh.position.copy(wp); scene.add(mesh);
+        const mid = wp.clone().lerp(new THREE.Vector3(0,.6,0), .5); mid.y += 2.2;
+        missiles3d.push({mesh, p:0, p0:wp, p1:mid, p2:new THREE.Vector3(0,.4,0)});
+      });
+      return wait(460);
+    },
     hit(){
       if(ok&&running){
         st.hit=1;
         if(hitParts){ scene.remove(hitParts); hitParts=null; }
-        const n=90, g=new THREE.BufferGeometry(), a=new Float32Array(n*3), v=[];
-        for(let i=0;i<n;i++){ a[i*3]=0; a[i*3+1]=.3; a[i*3+2]=1; const th=Math.random()*Math.PI*2, ph=Math.random()*Math.PI, s=3+Math.random()*4; v.push([Math.sin(ph)*Math.cos(th)*s,Math.cos(ph)*s,Math.sin(ph)*Math.sin(th)*s]); }
+        const n=110, g=new THREE.BufferGeometry(), a=new Float32Array(n*3), v=[];
+        for(let i=0;i<n;i++){ a[i*3]=0; a[i*3+1]=.3; a[i*3+2]=1; const th=Math.random()*Math.PI*2, ph=Math.random()*Math.PI, s=3+Math.random()*4.2; v.push([Math.sin(ph)*Math.cos(th)*s,Math.cos(ph)*s,Math.sin(ph)*Math.sin(th)*s]); }
         g.setAttribute('position',new THREE.BufferAttribute(a,3));
-        hitParts=new THREE.Points(g,new THREE.PointsMaterial({color:0xffd76a,size:.15,transparent:true,opacity:1}));
+        hitParts=new THREE.Points(g,new THREE.PointsMaterial({color:0xffd76a,size:.16,transparent:true,opacity:1}));
         hitParts.userData.v=v; scene.add(hitParts);
       } else { const b=$('#boss2d'); if(b){ b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); } }
+    },
+    powerUp(){
+      if(ok&&running){ st.block=1.5; st.pwr=Math.min(2,st.pwr+1); }
+      const bv=$('#bossView'); popDmg(bv, `⚡ 魔王变强 +${st.pwr||1}!`);
     },
     block(){ if(ok&&running) st.block=1.5; },
     angry(){
@@ -1448,26 +1813,31 @@ const Boss = (function(){
 
 function bossUnlocked(tier){
   if(S.settings.unlockAll) return true;
-  return tier===2 ? (sDone(3) && sDone(4)) : (sDone(1) && sDone(2));
+  if(tier>=1 && tier<=4) return sDone(tier);
+  return sDone(1) && sDone(2) && sDone(3) && sDone(4);
 }
 function bossPool(tier){
-  const seasons = tier===2 ? [3,4] : [1,2];
+  const seasons = tier===5 ? [1,2,3,4] : [tier];
   const ids = LEVELS.map((lv,i)=>({lv,i})).filter(x=> seasons.includes(x.lv.s) && S.settings.enabled[x.i] && (S.settings.unlockAll || S.levels[x.i].completed>0)).map(x=>x.i);
-  return ids.length ? ids : [tier===2?11:0];
+  if(ids.length) return ids;
+  const fallback = LEVELS.findIndex(lv=>seasons.includes(lv.s));
+  return [fallback>=0?fallback:0];
 }
 async function startBoss(tier){
-  tier = tier||1;
-  R = {mode:'boss', tier, li:0, lastLi:-1, combo:0, keys:new Set(), q:null, firstTry:true, locked:true, hp:BOSS_HP, angry:false, kpInput:null};
-  if(tier===2) S.boss2.tries++; else S.boss.tries++;
+  tier = tier||2;
+  const sb = STAGE_BOSSES[tier] || STAGE_BOSSES[2];
+  R = {mode:'boss', tier, li:0, lastLi:-1, combo:0, pwr:0, stepAns:null, keys:new Set(), q:null, firstTry:true, locked:true, hp:sb.hp, maxHp:sb.hp, angry:false, kpInput:null};
+  S.stageBoss[tier] = S.stageBoss[tier]||{tries:0,wins:0}; S.stageBoss[tier].tries++;
+  if(tier===2) S.boss.tries++; if(tier===4) S.boss2.tries++;
   save();
   $('#sGame').classList.add('boss-mode');
   show('sGame'); stopAll(); const g=gen;
   $('#stage').innerHTML=''; $('#choices').innerHTML=''; $('#eq').className='eq'; $('#logic').className='logic';
-  $('#qtext').textContent = tier===2 ? '烈焰百数龙王降临！' : '混沌魔龙来了！';
+  $('#qtext').textContent = `${sb.name}降临！`;
   renderProgress();
   Boss.start(tier); sfx('roar');
   await wait(600); if(g!==gen) return;
-  await play([tier===2?'boss2_come':'boss_come']); if(g!==gen) return;
+  await play([sb.voice]); if(g!==gen) return;
   nextQ();
 }
 async function bossRight(g){
@@ -1477,38 +1847,47 @@ async function bossRight(g){
   if(R.q.eq){ const e=$('#eq'); e.textContent=R.q.eq; e.classList.add('show'); }
   const lg = R.q.logic || (LEVELS[R.li].s>=3 ? logicText(R.q) : '');
   if(lg){ const le=$('#logic'); le.textContent=lg; le.classList.add('show'); }
-  const bv = $('#bossView'), pt = await flyTo(bv); if(g!==gen) return;
+  const bv = $('#bossView');
+  let pt;
+  if(R.tier===5){ await Boss.volley(); pt={x:innerWidth/2,y:innerHeight*.24}; }
+  else { pt = await fireMissile(null, bv); }
+  if(g!==gen) return;
   Boss.hit(); shakeScreen(); sfx('hit', R.combo);
-  popDmg(bv, R.combo>=3 ? `超级暴击 -1! 🔥` : `-1 ⚡`);
-  burst(pt.x, pt.y, 18);
+  popDmg(bv, R.tier===5 ? `军团齐射 -1! 🚀` : R.combo>=3 ? `超级暴击 -1! 🔥` : `-1 🚀`);
+  burst(pt.x, pt.y, R.tier===5?28:18);
   R.hp--; renderProgress();
-  await wait(1050); if(g!==gen) return;
+  await wait(1000); if(g!==gen) return;
   if(R.hp<=0) return bossWin(g);
-  if(R.hp<=3 && !R.angry){ R.angry=true; Boss.angry(); shakeScreen(); sfx('roar'); await play([R.tier===2?'boss2_angry':'boss_angry']); if(g!==gen) return; }
+  if(R.hp<=3 && !R.angry){ R.angry=true; Boss.angry(); shakeScreen(); sfx('roar'); await play([R.tier>=3?'boss2_angry':'boss_angry']); if(g!==gen) return; }
   nextQ();
 }
 function bossWin(g){
-  const is2 = R.tier===2;
-  if(is2) S.boss2.wins++; else S.boss.wins++;
-  const deck = is2 ? SUPREMES : LEGENDS, bag = is2 ? S.supremes : S.legends;
+  const sb = STAGE_BOSSES[R.tier] || STAGE_BOSSES[2];
+  S.stageBoss[R.tier] = S.stageBoss[R.tier]||{tries:0,wins:0}; S.stageBoss[R.tier].wins++;
+  if(R.tier===2) S.boss.wins++; if(R.tier===4) S.boss2.wins++;
+  const deck = sb.deck==='champions' ? CHAMPIONS : sb.deck==='supremes' ? SUPREMES : LEGENDS;
+  const bag = sb.deck==='champions' ? S.champions : sb.deck==='supremes' ? S.supremes : S.legends;
   const got = deck.some(l=>bag[l.id]) ? [pick(deck)] : deck.slice();
   got.forEach(l=>{ bag[l.id]=(bag[l.id]||0)+1; });
   save();
-  $('#qtext').textContent = is2 ? '你打败了烈焰百数龙王！' : '你打败了混沌魔龙！';
+  $('#qtext').textContent = `你打败了${sb.name}！`;
   $('#choices').innerHTML=''; $('#stage').innerHTML='';
-  shakeScreen(); sfx('boss_ko'); burst(innerWidth/2, innerHeight*.35, 32);
+  shakeScreen(); sfx('boss_ko'); burst(innerWidth/2, innerHeight*.35, 36);
   Boss.explode(()=>{
     if(g!==gen) return;
-    $('#ovLegendTitle').textContent = is2 ? '👑 打败烈焰百数龙王！至尊炫卡！' : '🏆 打败混沌魔龙！传说炫卡！';
+    const tag = sb.deck==='champions'?'宇宙总冠军炫卡':sb.deck==='supremes'?'至尊炫卡':'传说炫卡';
+    $('#ovLegendTitle').textContent = `🏆 打败${sb.name}！${tag}！`;
     const row=$('#legendRow'); row.innerHTML='';
     got.forEach(l=>{ const hc=holoCard(l); hc.classList.add('card-pop'); row.appendChild(hc); });
     $('#ovLegend').classList.add('show');
     sfx('card_open');
-    play([is2?'boss2_win':'boss_win','en_win']);
+    play([sb.win,'en_win']);
   });
 }
 function holoCard(l){
-  const h=el('div','holo'+(l.sup?' supreme':''),`<div class="lstar">${l.sup?'👑 至尊 👑':'★ 传说 ★'}</div>${l.e}<div class="lname">${l.n}</div>`);
+  const cls = l.champ ? ' champ' : l.sup ? ' supreme' : '';
+  const st = l.champ ? '🌌 宇宙冠军 🌌' : l.sup ? '👑 至尊 👑' : '★ 传说 ★';
+  const h=el('div','holo'+cls,`<div class="lstar">${st}</div>${l.e}<div class="lname">${l.n}</div>`);
   h.addEventListener('pointermove',e=>{ const r=h.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; h.style.transform=`rotateY(${x*30}deg) rotateX(${-y*30}deg) scale(1.05)`; });
   ['pointerleave','pointerup','pointercancel'].forEach(ev=>h.addEventListener(ev,()=>{ h.style.transform=''; }));
   return h;
@@ -1531,12 +1910,12 @@ function goMap(tab){
   $('#mapTitle').textContent = `${nm()}的炫卡数学大冒险`;
   $('#rankBar').textContent = fighterRank().label;
   const tabs=$('#tabs'); tabs.innerHTML='';
-  [[1,'第一季'],[2,'第二季'],[3,'第三季·50'],[4,'第四季·100'],[5,'🐉 大魔王']].forEach(([k,t])=>{
+  [[1,'第一季·10'],[2,'第二季·20'],[3,'第三季·50'],[4,'第四季·100'],[5,'⚔️ 终极3D战场']].forEach(([k,t])=>{
     const lock = !S.settings.unlockAll && (
       (k===2 && !sDone(1)) ||
       (k===3 && !(sDone(1)&&sDone(2))) ||
       (k===4 && !(sDone(1)&&sDone(2)&&sDone(3))) ||
-      (k===5 && !bossUnlocked(1) && !bossUnlocked(2))
+      (k===5 && !bossUnlocked(5))
     );
     const b=el('button','tab'+(mapTab===k?' on':'')+(lock?' lock':''), (lock?'🔒 ':'')+t);
     b.onclick=()=>{ mapTab=k; renderGrid(); [...tabs.children].forEach((x,i)=>x.classList.toggle('on',i===k-1)); };
@@ -1549,14 +1928,19 @@ function goMap(tab){
 function renderGrid(){
   const g=$('#levelGrid'); g.innerHTML=''; g.classList.toggle('boss-grid', mapTab===5);
   if(mapTab===5){
-    const ok1=bossUnlocked(1), ok2=bossUnlocked(2);
-    const b1=el('button','lv bosstile'+(ok1?'':' locked'),
-      `<div class="lv-ic">${ok1?'🐉':'🔒'}</div><div class="lv-n">混沌魔龙（20以内）</div><div class="lv-s">${ok1?`打赢 ${S.boss.wins} 次`:'通关第一、二季解锁'}</div>`);
-    b1.onclick=()=>{ if(!ok1){ play(['boss_locked']); return; } startBoss(1); };
-    const b2=el('button','lv bosstile b2'+(ok2?'':' locked'),
-      `<div class="lv-ic">${ok2?'👑':'🔒'}</div><div class="lv-n">烈焰百数龙王（100以内）</div><div class="lv-s">${ok2?`打赢 ${S.boss2.wins} 次`:'通关第三、四季解锁'}</div>`);
-    b2.onclick=()=>{ if(!ok2){ play(['boss2_locked']); return; } startBoss(2); };
-    g.append(b1, b2); return;
+    const ok5=bossUnlocked(5), w5=(S.stageBoss[5]&&S.stageBoss[5].wins)||0;
+    const armyBtn=el('button','lv bosstile army'+(ok5?'':' locked'),
+      `<div class="lv-ic">${ok5?'⚔️🐉':'🔒'}</div><div class="lv-n">终极三维战场：炫卡小兵军团 vs 终极合体大魔王</div><div class="lv-s">${ok5?`8只3D小兵齐射围攻 ｜ 已获胜 ${w5} 次`:'通关全部 4 个阶段解锁（家长面板可一键试玩）'}</div>`);
+    armyBtn.onclick=()=>{ if(!ok5){ play(['army_locked']); return; } startBoss(5); };
+    g.appendChild(armyBtn);
+    [1,2,3,4].forEach(k=>{
+      const sb=STAGE_BOSSES[k], ok=bossUnlocked(k), wins=(S.stageBoss[k]&&S.stageBoss[k].wins)||0;
+      const b=el('button','lv bosstile'+(k>=3?' b2':'')+(ok?'':' locked'),
+        `<div class="lv-ic">${ok?sb.icon:'🔒'}</div><div class="lv-n">${sb.name}</div><div class="lv-s">${ok?`${sb.sub} · 胜 ${wins} 次`:`通关第${k}季解锁`}</div>`);
+      b.onclick=()=>{ if(!ok){ play(['boss_locked']); return; } startBoss(k); };
+      g.appendChild(b);
+    });
+    return;
   }
   orderedIdxs().forEach(i=>{
     const lv=LEVELS[i];
@@ -1564,21 +1948,31 @@ function renderGrid(){
     const ok = playable(i), L=S.levels[i], tier=mobTier(i);
     const scls = lv.s>1 ? ' s'+lv.s : '';
     const b = el('button','lv'+scls+(ok?'':' locked'),
-      `<div class="lv-ic">${ok?lv.icon:'🔒'}</div><div class="lv-n">${lv.name}</div><div class="lv-s">${ok?(L.completed?`Lv.${tier} ${'⭐'.repeat(Math.min(L.completed,5))}`:`打怪：${lv.mob}`):'未解锁'}</div>`);
+      `<div class="lv-ic">${ok?lv.icon:'🔒'}</div><div class="lv-n">${lv.name}</div><div class="lv-s">${ok?(L.completed?`Lv.${tier} ${'⭐'.repeat(Math.min(L.completed,5))}`:`小兵→BOSS ${lv.boss}`):'未解锁'}</div>`);
     b.onclick = ()=>{ if(!ok){ play(['locked']); return; } startLevel(i); };
     g.appendChild(b);
   });
+  // 每个阶段底部都有专属 3D 阶段大 Boss！
+  const sb = STAGE_BOSSES[mapTab], okB = bossUnlocked(mapTab), wins=(S.stageBoss[mapTab]&&S.stageBoss[mapTab].wins)||0;
+  const sbtn = el('button','lv stage-boss'+(okB?'':' locked'),
+    `<div class="lv-ic">${okB?sb.icon+'🐉':'🔒'}</div><div class="sb-tx"><div class="lv-n">第${mapTab}阶段 3D 大魔王：${sb.name}</div><div class="lv-s">${okB?`点击开战（${sb.hp}格血）· 已打赢 ${wins} 次`:`通关本阶段全部关卡解锁`}</div></div>`);
+  sbtn.onclick = ()=>{ if(!okB){ play(['boss_locked']); return; } startBoss(mapTab); };
+  g.appendChild(sbtn);
 }
 function goAlbum(){
   stopAll(); show('sAlbum');
   const a=$('#album'); a.innerHTML='';
-  a.appendChild(el('h3','','👑 至尊炫卡（打败烈焰百数龙王获得）'));
+  a.appendChild(el('h3','','🌌 宇宙总冠军炫卡（终极3D军团决战获得）'));
+  const cg=el('div','agrid');
+  CHAMPIONS.forEach(l=>{ const n=S.champions[l.id]||0; const d=el('div','acard'+(n?'':' no')); d.appendChild(holoCard(l)); d.appendChild(el('div','',n?`${l.n}${n>1?' ×'+n:''}`:'打败终极大魔王获得')); cg.appendChild(d); });
+  a.appendChild(cg);
+  a.appendChild(el('h3','','👑 至尊炫卡（第三、四季 3D 魔王获得）'));
   const sg=el('div','agrid');
-  SUPREMES.forEach(l=>{ const n=S.supremes[l.id]||0; const d=el('div','acard'+(n?'':' no')); d.appendChild(holoCard(l)); d.appendChild(el('div','',n?`${l.n}${n>1?' ×'+n:''}`:'打败百数龙王获得')); sg.appendChild(d); });
+  SUPREMES.forEach(l=>{ const n=S.supremes[l.id]||0; const d=el('div','acard'+(n?'':' no')); d.appendChild(holoCard(l)); d.appendChild(el('div','',n?`${l.n}${n>1?' ×'+n:''}`:'打败熔岩兽/龙王获得')); sg.appendChild(d); });
   a.appendChild(sg);
-  a.appendChild(el('h3','','🏆 传说炫卡（打败混沌魔龙获得）'));
+  a.appendChild(el('h3','','🏆 传说炫卡（第一、二季 3D 魔王获得）'));
   const lg=el('div','agrid');
-  LEGENDS.forEach(l=>{ const n=S.legends[l.id]||0; const d=el('div','acard'+(n?'':' no')); d.appendChild(holoCard(l)); d.appendChild(el('div','',n?`${l.n}${n>1?' ×'+n:''}`:'打败魔龙获得')); lg.appendChild(d); });
+  LEGENDS.forEach(l=>{ const n=S.legends[l.id]||0; const d=el('div','acard'+(n?'':' no')); d.appendChild(holoCard(l)); d.appendChild(el('div','',n?`${l.n}${n>1?' ×'+n:''}`:'打败巨像/魔龙获得')); lg.appendChild(d); });
   a.appendChild(lg);
   a.appendChild(el('h3','','🃏 普通炫卡'));
   const ng=el('div','agrid');
@@ -1620,7 +2014,8 @@ function goParent(){
     else if(lv.id==='eq100'||lv.id==='mental100') diff=curMax(i)<=5?'50 以内心算':'100 以内心算';
     tb.appendChild(el('tr','',`<td>${sm[lv.s]} ${lv.icon} ${lv.name}</td><td>${diff}</td><td>${L.completed}</td><td>${L.total}</td><td>${rate}</td><td>${top}</td>`));
   });
-  $('#bossStat').textContent = `混沌魔龙（20以内）：挑战 ${S.boss.tries} 次，打赢 ${S.boss.wins} 次，传说卡 ${LEGENDS.filter(l=>S.legends[l.id]).length}/3；烈焰百数龙王（100以内）：挑战 ${S.boss2.tries} 次，打赢 ${S.boss2.wins} 次，至尊卡 ${SUPREMES.filter(l=>S.supremes[l.id]).length}/3。`;
+  $('#bossStat').textContent = [1,2,3,4,5].map(k=>`${STAGE_BOSSES[k].name}(胜${(S.stageBoss[k]&&S.stageBoss[k].wins)||0})`).join(' ｜ ')
+    + ` ｜ 传说${LEGENDS.filter(l=>S.legends[l.id]).length}/3 · 至尊${SUPREMES.filter(l=>S.supremes[l.id]).length}/3 · 冠军${CHAMPIONS.filter(l=>S.champions[l.id]).length}/3`;
   $('#setName').value = S.settings.name;
   $('#setMax').value = String(S.settings.max);
   $('#setMin').value = String(S.settings.minutes);
