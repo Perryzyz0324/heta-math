@@ -32,21 +32,25 @@ h2{font-size:clamp(22px,4vw,36px);text-align:center}
 .sub{font-size:clamp(20px,3vw,30px);opacity:.85;margin-top:2vh;text-align:center}
 .hero{font-size:clamp(80px,16vh,150px);margin-top:4vh}
 /* 地图 */
-.tabs{display:flex;gap:12px;flex-shrink:0;margin-bottom:6px}
-.tab{min-height:64px;padding:8px 22px;border:none;border-radius:20px;font-size:clamp(18px,2.6vw,26px);font-weight:900;background:#ffffff22;color:#fff}
+.tabs{display:flex;gap:10px;flex-shrink:0;margin-bottom:6px;flex-wrap:wrap;justify-content:center}
+.tab{min-height:58px;padding:8px 18px;border:none;border-radius:18px;font-size:clamp(16px,2.2vw,24px);font-weight:900;background:#ffffff22;color:#fff;cursor:pointer}
 .tab.on{background:#ffd76a;color:#1b2550}
 .tab.lock{opacity:.45}
-.level-grid{flex:1;width:100%;max-width:1000px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-content:center;padding:10px}
-.lv{border:none;border-radius:28px;background:linear-gradient(145deg,#4a5fb0,#6b3fa0);color:#fff;min-height:min(28vh,200px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 0 #0005;cursor:pointer;padding:10px}
+.level-grid{flex:1;width:100%;max-width:1000px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:center;padding:10px;overflow-y:auto}
+.lv{border:none;border-radius:28px;background:linear-gradient(145deg,#4a5fb0,#6b3fa0);color:#fff;min-height:min(26vh,190px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 0 #0005;cursor:pointer;padding:10px}
 .lv.s2{background:linear-gradient(145deg,#1f8a8a,#2d4fa0)}
+.lv.s3{background:linear-gradient(145deg,#d16b2b,#8a346e)}
+.lv.s4{background:linear-gradient(145deg,#b8294d,#53227a)}
 .lv:active{transform:translateY(4px)}
 .lv.locked{filter:grayscale(.9);opacity:.55}
-.lv-ic{font-size:clamp(44px,8vh,72px)}
-.lv-n{font-size:clamp(18px,2.6vw,28px);font-weight:800}
-.lv-s{font-size:20px;min-height:26px}
-.bosstile{grid-column:1/-1;min-height:min(55vh,420px);background:radial-gradient(ellipse at 50% 70%,#6b1f6b,#120a2a 75%);border:4px solid #ff3cf0;box-shadow:0 0 40px #ff3cf066,0 8px 0 #0006}
-.bosstile .lv-ic{font-size:clamp(90px,20vh,180px)}
-.bosstile .lv-n{font-size:clamp(26px,4vw,44px)}
+.lv-ic{font-size:clamp(42px,7.5vh,68px)}
+.lv-n{font-size:clamp(17px,2.4vw,26px);font-weight:800}
+.lv-s{font-size:18px;min-height:24px}
+.boss-grid{grid-template-columns:repeat(2,1fr)!important}
+.bosstile{min-height:min(48vh,360px);background:radial-gradient(ellipse at 50% 70%,#6b1f6b,#120a2a 75%);border:4px solid #ff3cf0;box-shadow:0 0 32px #ff3cf066,0 8px 0 #0006}
+.bosstile.b2{background:radial-gradient(ellipse at 50% 70%,#8c2d19,#1a0a18 75%);border-color:#ffd76a;box-shadow:0 0 32px #ffd76a66,0 8px 0 #0006}
+.bosstile .lv-ic{font-size:clamp(70px,15vh,140px)}
+.bosstile .lv-n{font-size:clamp(22px,3.2vw,34px)}
 /* 游戏 */
 .progress{display:flex;gap:12px;align-items:center}
 .pip{width:30px;height:30px;border-radius:50%;background:#ffffff30;border:3px solid #ffffff50}
@@ -110,6 +114,30 @@ h2{font-size:clamp(22px,4vw,36px);text-align:center}
 .cardback.flip{background:#fff;color:#1b2550;transform:rotateY(360deg)}
 .minirow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:94vw}
 .minirow .card,.minirow .slot{--s:min(6.5vw,8vh,58px)}
+/* 位值块（50 / 100 以内十位能量条 + 个位能量块） */
+.eqbar{font-size:clamp(28px,5vw,54px);font-weight:900;background:#ffffff14;padding:6px 22px;border-radius:18px;letter-spacing:3px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.tcol{color:#ffd76a}.ocol{color:#7fdcff}
+.b10{--rw:min(3.6vw,28px);--rh:min(16vh,118px);--cw:min(4.2vw,32px);display:flex;gap:16px;justify-content:center;align-items:stretch;max-width:96vw}
+.b10-col{background:#ffffff12;border:2px solid #ffffff30;border-radius:18px;padding:10px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:min(38vw,220px)}
+.b10-col.ones{min-width:min(34vw,200px)}
+.b10-hd{font-size:clamp(14px,2vw,20px);font-weight:800;opacity:.9;white-space:nowrap}
+.b10-col.tens .b10-hd{color:#ffd76a}.b10-col.ones .b10-hd{color:#7fdcff}
+.rods{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;align-items:flex-end;min-height:var(--rh);max-width:calc(var(--rw)*10 + 72px)}
+.rod{width:var(--rw);height:var(--rh);border-radius:7px;background:repeating-linear-gradient(to bottom,#ffd76a 0,#ffd76a calc(10% - 1.5px),#a66d00 calc(10% - 1.5px),#a66d00 10%);border:2px solid #fff;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px #0006;transition:transform .3s,opacity .3s,box-shadow .3s;flex-shrink:0}
+.rod span{background:#5a3800cc;color:#fff;font-size:11px;font-weight:900;padding:1px 3px;border-radius:4px;line-height:1.1}
+.rod.b{background:repeating-linear-gradient(to bottom,#ff9f68 0,#ff9f68 calc(10% - 1.5px),#a84410 calc(10% - 1.5px),#a84410 10%)}
+.rod.newrod{background:repeating-linear-gradient(to bottom,#7ee8a2 0,#7ee8a2 calc(10% - 1.5px),#238247 calc(10% - 1.5px),#238247 10%);box-shadow:0 0 18px #7ee8a2}
+.rod.cut,.cube.cut{opacity:.18;filter:grayscale(.85);border-style:dashed}
+.rod.tapme{cursor:pointer;animation:pulse 1.2s ease-in-out infinite alternate;box-shadow:0 0 0 3px #7fdcff,0 0 12px #7fdcff}
+@keyframes pulse{to{box-shadow:0 0 0 6px #ffd76a,0 0 24px #ffd76a}}
+.cubes{display:grid;grid-template-columns:repeat(5,var(--cw));gap:6px;align-content:center;min-height:calc(var(--cw)*2 + 8px)}
+.cube{width:var(--cw);height:var(--cw);border-radius:7px;background:linear-gradient(145deg,#9ce6ff,#2a7fff);border:2px solid #fff;position:relative;box-shadow:0 3px 6px #0005;transition:transform .3s,opacity .3s,box-shadow .3s}
+.cube.b{background:linear-gradient(145deg,#f0b3ff,#9b4de0)}
+.cube.borrowed{background:linear-gradient(145deg,#fff3a0,#ffae34)}
+.b10 .badge{width:32px;height:32px;font-size:15px;top:-12px;right:-10px}
+.actbtn{min-height:74px;font-size:clamp(20px,3vw,30px);padding:10px 26px;background:linear-gradient(145deg,#7ee8a2,#34c77b);color:#0f2a1d;box-shadow:0 6px 0 #1d7a4a;animation:pulse 1.1s ease-in-out infinite alternate}
+.actbtn:active{transform:translateY(4px)}
+.holo.supreme{border-color:#ff7a5c;background:linear-gradient(145deg,#4d0d1d,#b8294d 50%,#ffd76a);box-shadow:0 0 36px #ff7a5caa}
 .spark{position:fixed;font-size:34px;pointer-events:none;z-index:90;transition:transform 1.2s ease-out,opacity 1.2s}
 .flycard{position:fixed;z-index:95;left:50%;top:78%;--s:72px;margin-left:-36px;transition:transform .55s ease-in,opacity .2s .5s}
 .boss2d{font-size:22vh;text-align:center;line-height:36vh;animation:float 2s ease-in-out infinite alternate}
@@ -129,6 +157,10 @@ h2{font-size:clamp(22px,4vw,36px);text-align:center}
 .boss-mode .choices{min-height:min(18vw,110px)}
 .boss-mode .eq{font-size:clamp(26px,4vw,42px)}
 .boss-mode .topbar{min-height:80px}
+.boss-mode .eqbar{font-size:clamp(22px,3.6vw,38px);padding:4px 16px}
+.boss-mode .b10{--rw:min(3vw,22px);--rh:min(11vh,78px);--cw:min(3.2vw,22px);gap:10px}
+.boss-mode .b10-col{padding:6px 10px;min-width:140px}
+.boss-mode .actbtn{min-height:58px;font-size:clamp(18px,2.4vw,24px);padding:6px 18px}
 /* 传说闪卡 */
 .holo{--s:min(26vw,30vh,190px);position:relative;width:var(--s);height:calc(var(--s)*1.4);border-radius:16px;border:5px solid #ffd76a;background:linear-gradient(145deg,#2a1846,#6b3fa0 55%,#1f3a8a);display:flex;align-items:center;justify-content:center;font-size:calc(var(--s)*.5);box-shadow:0 0 30px #ffd76a99;overflow:hidden;transition:transform .15s;touch-action:none;flex-shrink:0}
 .holo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,0,170,.45) 35%,rgba(0,255,255,.45) 50%,rgba(255,255,0,.45) 65%,transparent 80%);background-size:300% 300%;mix-blend-mode:color-dodge;animation:shine 2.6s ease-in-out infinite alternate;pointer-events:none}
@@ -164,7 +196,7 @@ td,th{border-bottom:1px solid #ffffff30;padding:9px 6px;text-align:left}
 .row label.chk{display:flex;align-items:center;gap:8px;background:#ffffff18;padding:10px 14px;border-radius:12px;min-height:56px}
 .row input[type=checkbox]{width:28px;height:28px}
 .note{font-size:16px;opacity:.75;line-height:1.6}
-@media (max-width:600px){.level-grid{grid-template-columns:repeat(2,1fr)}.topbar .sp{width:56px}.pip{width:18px;height:18px}.progress{gap:6px}.btn.icon{width:64px;min-width:64px;min-height:64px;font-size:28px}.tb-right{gap:8px}.hp{width:34vw}.topbar{gap:6px}}
+@media (max-width:600px){.level-grid{grid-template-columns:repeat(2,1fr)}.boss-grid{grid-template-columns:1fr!important}.bosstile{min-height:min(32vh,220px)}.tabs{gap:6px}.tab{min-height:46px;padding:6px 11px;font-size:15px;border-radius:14px}.topbar .sp{width:56px}.pip{width:18px;height:18px}.progress{gap:6px}.btn.icon{width:64px;min-width:64px;min-height:64px;font-size:28px}.tb-right{gap:8px}.hp{width:34vw}.topbar{gap:6px}.b10{--rw:16px;--rh:76px;--cw:20px;gap:8px}.b10-col{padding:6px 8px;min-width:0;flex:1}.b10-col.ones{min-width:0;flex:1}.rods{gap:4px}.cubes{gap:4px}.rod span{font-size:9px;padding:0 1px}.actbtn{min-height:60px;font-size:18px;padding:8px 14px}}
 </style>
 </head>
 <body>
@@ -226,7 +258,7 @@ td,th{border-bottom:1px solid #ffffff30;padding:9px 6px;text-align:left}
 </div>
 
 <div id="ovLegend" class="overlay">
-  <div class="ov-title" style="color:#ffd76a">🏆 打败混沌魔龙！传说炫卡！</div>
+  <div class="ov-title" id="ovLegendTitle" style="color:#ffd76a">🏆 打败混沌魔龙！传说炫卡！</div>
   <div id="legendRow" class="legend-row"></div>
   <div class="note" style="font-size:20px">用手指摸一摸闪卡 ✨</div>
   <button class="btn" id="btnOvLegend">收下 ▶</button>
@@ -257,7 +289,17 @@ const LEVELS = [
   {id:'teen',  s:2, name:'认识十几',   icon:'🧮'},
   {id:'eqx',   s:2, name:'算式闪电战', icon:'⚡'},
   {id:'mys',   s:2, name:'神秘数字',   icon:'❓'},
-  {id:'add20', s:2, name:'凑十大法',   icon:'🔥'}
+  {id:'add20', s:2, name:'凑十大法',   icon:'🔥'},
+  {id:'sub20', s:3, name:'破十大法',   icon:'💥'},
+  {id:'tens',  s:3, name:'整十能量条', icon:'🔋'},
+  {id:'place', s:3, name:'十位与个位', icon:'🧱'},
+  {id:'no50',  s:3, name:'50内稳步算', icon:'🛡️'},
+  {id:'add50', s:3, name:'50内满十进', icon:'⚡'},
+  {id:'sub50', s:3, name:'50内拆条借', icon:'🪓'},
+  {id:'no100', s:4, name:'百内稳扎算', icon:'🏰'},
+  {id:'add100',s:4, name:'百内进位爆', icon:'🌋'},
+  {id:'sub100',s:4, name:'百内借位破', icon:'⚔️'},
+  {id:'eq100', s:4, name:'百内闪电战', icon:'👑'}
 ];
 const CARDS = [
   ['⚡','闪电炫卡','#ffd76a'],['🔥','火焰炫卡','#ff8a5c'],['💧','水流炫卡','#6ab8ff'],['🌪️','旋风炫卡','#9be0c8'],
@@ -265,6 +307,7 @@ const CARDS = [
   ['❄️','冰霜炫卡','#bdefff'],['🌈','彩虹炫卡','#ffb3e6'],['🌋','岩浆炫卡','#ff6b6b'],['🦅','飞鹰炫卡','#e0c08a']
 ].map((c,i)=>({id:i,e:c[0],n:c[1],c:c[2]}));
 const LEGENDS = [{id:'L0',e:'🐲',n:'混沌魔龙卡'},{id:'L1',e:'⚡',n:'雷霆神王卡'},{id:'L2',e:'🌌',n:'星河守护卡'}];
+const SUPREMES = [{id:'S0',e:'👑',n:'百数龙王卡',sup:1},{id:'S1',e:'🤖',n:'星辰机甲卡',sup:1},{id:'S2',e:'🌟',n:'宇宙智者卡',sup:1}];
 const EN = ['en_great','en_awesome','en_gotit','en_perfect','en_amazing','en_super','en_welldone','en_boom','en_fantastic','en_yes'];
 
 /* ========= 工具 ========= */
@@ -275,13 +318,19 @@ const pick = a => a[Math.floor(Math.random()*a.length)];
 const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const wait = ms => new Promise(r=>setTimeout(r,ms));
 const N = n => 'n'+n;
+function numKeys(n){
+  n = Math.max(0, Math.min(100, Math.round(n)));
+  if(n<=20 || n===100) return ['n'+n];
+  const t = Math.floor(n/10)*10, u = n%10;
+  return u===0 ? ['n'+t] : ['n'+t, 'n'+u];
+}
 
-/* ========= 存档（兼容第一季存档） ========= */
+/* ========= 存档（兼容旧版存档） ========= */
 const KEY = 'hetao-xuanka-math-v2', OLDKEY = 'hetao-xuanka-math-v1';
 const newLv = () => ({cur:5,sr:0,sw:0,total:0,right:0,completed:0,wrongs:{}});
 function defaults(){
   return { settings:{name:CONFIG.name,max:CONFIG.max,minutes:CONFIG.minutes,sound:'full',enabled:LEVELS.map(()=>true),unlockAll:false},
-           levels:LEVELS.map(newLv), cards:{}, legends:{}, boss:{tries:0,wins:0} };
+           levels:LEVELS.map(newLv), cards:{}, legends:{}, supremes:{}, boss:{tries:0,wins:0}, boss2:{tries:0,wins:0} };
 }
 function load(){
   const d = defaults();
@@ -293,7 +342,9 @@ function load(){
       const en = (s.settings&&s.settings.enabled)||[];
       d.settings.enabled = LEVELS.map((_,i)=> en[i]===undefined ? true : en[i]);
       d.levels = LEVELS.map((_,i)=> s.levels[i] ? Object.assign(newLv(), s.levels[i]) : newLv());
-      d.cards = s.cards||{}; d.legends = s.legends||{}; d.boss = Object.assign({tries:0,wins:0}, s.boss||{});
+      d.cards = s.cards||{}; d.legends = s.legends||{}; d.supremes = s.supremes||{};
+      d.boss = Object.assign({tries:0,wins:0}, s.boss||{});
+      d.boss2 = Object.assign({tries:0,wins:0}, s.boss2||{});
       if(!d.settings.sound) d.settings.sound='full';
       if(old) localStorage.setItem(KEY, JSON.stringify(d));
     }
@@ -304,7 +355,7 @@ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} 
 let S = load();
 const nm = () => (S.settings.name||'核桃').trim() || '核桃';
 const isHetao = () => nm()==='核桃';
-const curMax = li => Math.min(S.levels[li].cur, Number(S.settings.max)||10);
+const curMax = li => LEVELS[li].s>=3 ? S.levels[li].cur : Math.min(S.levels[li].cur, Number(S.settings.max)||10);
 
 /* ========= 声音：预录神经网络语音 + 合成音效 ========= */
 let actx = null, curSrc = [], playToken = 0, lastKeys = [];
@@ -393,7 +444,7 @@ function sfx(type){
   g.gain.setValueAtTime(P[4],t); g.gain.exponentialRampToValueAtTime(.001,t+P[5]);
   o.start(t); o.stop(t+P[5]+.05);
 }
-const eqKeys = (a,op,b,c) => [N(a), op==='+'?'jia':'jian', N(b), 'dengyu', N(c)];
+const eqKeys = (a,op,b,c) => [...numKeys(a), op==='+'?'jia':'jian', ...numKeys(b), 'dengyu', ...numKeys(c)];
 
 /* ========= 画面 ========= */
 let gen = 0, sessionStart = 0, resting = false, greeted = false, mapTab = 1;
@@ -425,20 +476,70 @@ function burst(){
 }
 
 /* ========= 选项 ========= */
-function makeOpts(ans, lo, hi){
+function makeOpts(ans, lo, hi, extra){
   const s = new Set([ans]);
-  const cand = shuffle([ans-1,ans+1,ans-2,ans+2,ans+3,ans-3].filter(x=>x>=lo&&x<=hi));
+  let cand = extra ? extra.slice() : [ans-1,ans+1,ans-2,ans+2,ans+3,ans-3];
+  cand = shuffle(cand.filter(x=>x>=lo&&x<=hi&&x!==ans));
   for(const c of cand){ if(s.size>=3) break; s.add(c); }
+  for(const d of [1,-1,10,-10,2,-2,3,-3]){ if(s.size>=3) break; const x=ans+d; if(x>=lo&&x<=hi) s.add(x); }
   for(let x=lo; s.size<3 && x<=hi; x++) s.add(x);
   return shuffle([...s]);
 }
-function showChoices(ans, lo, hi){
+function showChoices(ans, lo, hi, extra){
   const box = $('#choices'); box.innerHTML='';
-  makeOpts(ans, lo, hi).forEach(v=>{
-    const b = el('button','choice', `<span class="n">${v}</span>${dotsHTML(v)}`);
+  const showDots = hi<=10;
+  makeOpts(ans, lo, hi, extra).forEach(v=>{
+    const b = el('button','choice', `<span class="n">${v}</span>${showDots?dotsHTML(v):''}`);
     b.onclick = ()=>{ if(R.locked||b.disabled) return; if(v===R.q.ans) onRight(b); else onWrong(b); };
     box.appendChild(b);
   });
+}
+
+/* ========= 位值块工具（50 / 100 以内） ========= */
+function colorNum(n){
+  if(n<10) return `<span class="ocol">${n}</span>`;
+  if(n===100) return `<span class="tcol">10</span><span class="ocol">0</span>`;
+  return `<span class="tcol">${Math.floor(n/10)}</span><span class="ocol">${n%10}</span>`;
+}
+function makeRod(cls){ const r=el('div','rod'+(cls?' '+cls:''),'<span>10</span>'); return r; }
+function makeCube(cls){ return el('div','cube'+(cls?' '+cls:'')); }
+function makeB10(tensA, onesA, tensB, onesB){
+  const wrap = el('div','b10');
+  const tc = el('div','b10-col tens','<div class="b10-hd">十位（每条 10）</div>');
+  const rods = el('div','rods'); tc.appendChild(rods);
+  const oc = el('div','b10-col ones','<div class="b10-hd">个位（每颗 1）</div>');
+  const cubes = el('div','cubes'); oc.appendChild(cubes);
+  for(let i=0;i<tensA;i++) rods.appendChild(makeRod());
+  for(let i=0;i<(tensB||0);i++) rods.appendChild(makeRod('b'));
+  for(let i=0;i<onesA;i++) cubes.appendChild(makeCube());
+  for(let i=0;i<(onesB||0);i++) cubes.appendChild(makeCube('b'));
+  wrap.append(tc, oc);
+  return {wrap, tc, oc, rods, cubes};
+}
+async function countBase10(rods, cubes, g){
+  const liveR = [...rods.querySelectorAll('.rod:not(.cut)')];
+  const liveC = [...cubes.querySelectorAll('.cube:not(.cut)')];
+  liveR.forEach(e=>{e.classList.remove('hl');clearBadge(e);});
+  liveC.forEach(e=>{e.classList.remove('hl');clearBadge(e);});
+  let total = 0;
+  if(liveR.length){
+    await play(['b10_hint_tens']); if(g!==gen) return false;
+    for(let i=0;i<liveR.length;i++){
+      if(g!==gen) return false;
+      total += 10; liveR[i].classList.add('hl'); setBadge(liveR[i], total);
+      await play(numKeys(total), {remember:false}); await wait(90);
+    }
+  }
+  if(liveC.length){
+    if(liveR.length){ await play(['b10_hint_ones']); if(g!==gen) return false; }
+    for(let i=0;i<liveC.length;i++){
+      if(g!==gen) return false;
+      total += 1; liveC[i].classList.add('hl'); setBadge(liveC[i], total);
+      await play(numKeys(total), {remember:false}); await wait(80);
+    }
+  }
+  if(total===0) await play(['n0'],{remember:false});
+  return g===gen;
 }
 
 /* ========= 回合 ========= */
@@ -462,7 +563,7 @@ function nextQ(){
   R.firstTry = true; R.locked = false;
   $('#eq').className='eq'; $('#eq').textContent=''; $('#choices').innerHTML=''; $('#stage').innerHTML=''; $('#qtext').textContent='';
   if(R.mode==='boss'){
-    const pool = bossPool().filter(i=>i!==R.lastLi || bossPool().length===1);
+    const pool = bossPool(R.tier).filter(i=>i!==R.lastLi || bossPool(R.tier).length===1);
     R.li = pick(pool); R.lastLi = R.li;
   }
   const id = LEVELS[R.li].id, mx = curMax(R.li);
@@ -475,13 +576,14 @@ async function onRight(b){
   R.locked = true; const g = gen;
   b.classList.add('right'); sfx('ding'); burst();
   if(R.mode==='boss') return bossRight(g);
+  if(R.q.onRightExtra) R.q.onRightExtra();
   const L = S.levels[R.li]; L.total++;
   let up = false;
-  if(R.firstTry){ L.right++; L.sr++; L.sw=0; if(L.sr>=5 && L.cur<10){ L.cur=10; L.sr=0; up = Number(S.settings.max)>5 && LEVELS[R.li].s===1; } }
+  if(R.firstTry){ L.right++; L.sr++; L.sw=0; if(L.sr>=5 && L.cur<10){ L.cur=10; L.sr=0; up = LEVELS[R.li].s>=3 || (Number(S.settings.max)>5 && LEVELS[R.li].s===1); } }
   else { L.sw++; L.sr=0; if(L.sw>=2 && L.cur>5){ L.cur=5; L.sw=0; } }
   save();
   await play([pick(EN)]); if(g!==gen) return;
-  if(R.q.eq){ const e=$('#eq'); e.textContent=R.q.eq; e.classList.add('show'); await wait(250); await play(R.q.eqKeys); if(g!==gen) return; }
+  if(R.q.eq){ const e=$('#eq'); e.textContent=R.q.eq; e.classList.add('show'); await wait(250); if(g!==gen||!R||!R.q) return; await play(R.q.eqKeys); if(g!==gen) return; }
   if(up){ await play(['levelup']); if(g!==gen) return; }
   await wait(700); if(g!==gen) return;
   R.qi++; renderProgress();
@@ -498,13 +600,16 @@ async function onWrong(b){
   await play(['again']); if(g!==gen) return;
   R.locked = false;
 }
-function s1Done(){ return LEVELS.every((lv,i)=> lv.s!==1 || !S.settings.enabled[i] || S.levels[i].completed>0); }
-function allDone(){ return LEVELS.every((lv,i)=> !S.settings.enabled[i] || S.levels[i].completed>0); }
-let justS2 = false;
+function sDone(season){ return LEVELS.every((lv,i)=> lv.s!==season || !S.settings.enabled[i] || S.levels[i].completed>0); }
+function s1Done(){ return sDone(1); }
+function allDone(){ return sDone(1) && sDone(2); }
+let justSeason = 0;
 function finishRound(){
-  const wasS1 = s1Done();
+  const w1=sDone(1), w2=sDone(2), w3=sDone(3);
   const L = S.levels[R.li]; L.completed++;
-  if(!wasS1 && s1Done()) justS2 = true;
+  if(!w1 && sDone(1)) justSeason = 2;
+  else if(!w2 && sDone(2)) justSeason = 3;
+  else if(!w3 && sDone(3)) justSeason = 4;
   let c = CARDS.find(c=>!S.cards[c.id]); if(!c) c = pick(CARDS);
   S.cards[c.id] = (S.cards[c.id]||0)+1; save();
   stopAll();
@@ -528,7 +633,26 @@ const MAKE = {
                  const a=rand(2,mx), b=rand(1,a); return {mx,op:'-',a,b,ans:a-b,key:`${a}-${b}`}; },
   mys:   mx => { if(Math.random()<.5){ const c=rand(2,mx), a=rand(1,c-1); return {mx,op:'+',a,c,ans:c-a,key:`${a}+□=${c}`}; }
                  const c=rand(2,mx), d=rand(1,c-1); return {mx,op:'-',c,d,ans:c-d,key:`${c}-□=${d}`}; },
-  add20: mx => { const a=rand(6,9), need=10-a, b=rand(need+1, Math.min(9, 18-a)); return {mx,a,b,need,ans:a+b,key:`${a}+${b}`}; }
+  add20: mx => { const a=rand(6,9), need=10-a, b=rand(need+1, Math.min(9, 18-a)); return {mx,a,b,need,ans:a+b,key:`${a}+${b}`}; },
+  sub20: mx => { const a=rand(11,18), b=rand(a-9,9); return {mx,op:'-',a,b,ans:a-b,key:`${a}-${b}`}; },
+  tens:  mx => { const cap=mx<=5?5:10;
+                 if(Math.random()<.5){ const a=rand(1,cap-1)*10, b=rand(1,cap-a/10)*10; return {mx,op:'+',a,b,ans:a+b,key:`${a}+${b}`}; }
+                 const a=rand(2,cap)*10, b=rand(1,a/10-1)*10; return {mx,op:'-',a,b,ans:a-b,key:`${a}-${b}`}; },
+  place: mx => { const t=rand(1,mx<=5?3:4), u=rand(1,9), n=t*10+u; return {mx,t,u,n,ans:n,key:`位值 ${n}`}; },
+  no50:  mx => { const cap=mx<=5?3:4;
+                 if(Math.random()<.5){ const at=rand(1,cap-1), bt=mx<=5?rand(0,1):rand(1,cap-at), au=rand(1,8), bu=rand(1,9-au), a=at*10+au, b=bt*10+bu; return {mx,op:'+',a,b,ans:a+b,key:`${a}+${b}`}; }
+                 const at=rand(2,cap), bt=mx<=5?rand(0,1):rand(1,at-1), au=rand(2,9), bu=rand(1,au-1), a=at*10+au, b=bt*10+bu; return {mx,op:'-',a,b,ans:a-b,key:`${a}-${b}`}; },
+  add50: mx => { const au=rand(2,9), bu=rand(10-au,9);
+                 if(mx<=5){ const at=rand(1,3), a=at*10+au, b=bu; return {mx,op:'+',a,b,ans:a+b,key:`${a}+${b}`}; }
+                 const at=rand(1,2), bt=rand(1,3-at), a=at*10+au, b=bt*10+bu; return {mx,op:'+',a,b,ans:a+b,key:`${a}+${b}`}; },
+  sub50: mx => { if(mx<=5){ const at=rand(2,4), au=rand(0,8), bu=rand(au+1,9), a=at*10+au, b=bu; return {mx,op:'-',a,b,ans:a-b,key:`${a}-${b}`}; }
+                 const at=rand(3,5), au=at===5?0:rand(0,8), bt=rand(1,at-2), bu=rand(au+1,9), a=at*10+au, b=bt*10+bu; return {mx,op:'-',a,b,ans:a-b,key:`${a}-${b}`}; },
+  no100: mx => { if(Math.random()<.5){ const at=rand(2,7), bt=rand(Math.max(1,5-at),9-at), au=rand(1,8), bu=rand(1,9-au), a=at*10+au, b=bt*10+bu; return {mx,op:'+',a,b,ans:a+b,key:`${a}+${b}`}; }
+                 const at=rand(5,9), bt=rand(1,at-1), au=rand(2,9), bu=rand(1,au-1), a=at*10+au, b=bt*10+bu; return {mx,op:'-',a,b,ans:a-b,key:`${a}-${b}`}; },
+  add100:mx => { if(Math.random()<.18){ const at=rand(2,7), bt=9-at, au=rand(2,8), bu=10-au, a=at*10+au, b=bt*10+bu; return {mx,op:'+',a,b,ans:100,key:`${a}+${b}`}; }
+                 const at=rand(2,6), bt=rand(Math.max(1,4-at),8-at), au=rand(2,9), bu=rand(10-au,9), a=at*10+au, b=bt*10+bu; return {mx,op:'+',a,b,ans:a+b,key:`${a}+${b}`}; },
+  sub100:mx => { const at=rand(5,9), au=rand(0,8), bt=rand(1,at-2), bu=rand(au+1,9), a=at*10+au, b=bt*10+bu; return {mx,op:'-',a,b,ans:a-b,key:`${a}-${b}`}; },
+  eq100: mx => { const pool = mx<=5 ? ['no50','add50','sub50'] : ['no100','add100','sub100']; return MAKE[pick(pool)](10); }
 };
 
 /* 拖拽（触屏/鼠标通用）；轻点也算放进去 */
@@ -741,19 +865,174 @@ const SETUP = {
       const rest=[...B.querySelectorAll('.card')]; rest.forEach(c=>{c.classList.remove('hl');clearBadge(c);});
       await countAlong(rest,g,11);
     };
+  },
+  sub20(q, g){
+    const bar=el('div','eqbar',`${colorNum(q.a)} <span>-</span> ${colorNum(q.b)} <span>=</span> <span>?</span>`);
+    const b10=makeB10(1, q.a-10);
+    const btn=el('button','btn actbtn','⚡ 拆开能量条（变成 10 颗）');
+    const rod=b10.rods.firstChild; rod.classList.add('tapme');
+    $('#stage').append(bar, b10.wrap, btn);
+    let done=false;
+    const unpack = async ()=>{
+      if(done || R.locked) return; done=true; sfx('swoosh');
+      btn.remove(); rod.remove();
+      const added=[];
+      for(let i=0;i<10;i++){ const c=makeCube('borrowed'); b10.cubes.appendChild(c); added.push(c); }
+      await play(['b10_borrowed']); if(g!==gen) return;
+      await wait(250); if(g!==gen) return;
+      for(let i=0;i<q.b;i++) added[i].classList.add('cut');
+      sfx('tap');
+      Q('还剩多少？',['b10_left']); showChoices(q.ans, 1, 10);
+    };
+    rod.onclick = unpack; btn.onclick = unpack;
+    q.eq = `${q.a} - ${q.b} = ${q.ans}`; q.eqKeys = eqKeys(q.a,'-',q.b,q.ans);
+    Q('个位不够减！点一下能量条，把它拆开！',['b10_borrow']);
+    q.hint = async g => { await countBase10(b10.rods, b10.cubes, g); };
+  },
+  tens(q, g){
+    const bar=el('div','eqbar',`${colorNum(q.a)} <span>${q.op}</span> ${colorNum(q.b)} <span>=</span> <span>?</span>`);
+    const b10 = q.op==='+' ? makeB10(q.a/10, 0, q.b/10, 0) : makeB10(q.a/10, 0);
+    b10.oc.style.display='none';
+    $('#stage').append(bar, b10.wrap);
+    const extras=[q.ans-20,q.ans-10,q.ans+10,q.ans+20].filter(x=>x>=10&&x<=100);
+    q.eq = `${q.a} ${q.op} ${q.b} = ${q.ans}`; q.eqKeys = eqKeys(q.a,q.op,q.b,q.ans);
+    if(q.op==='+'){
+      Q('现在一共有多少？',['b10_howmany']); showChoices(q.ans, 10, 100, extras);
+    } else {
+      (async()=>{
+        await wait(450); if(g!==gen) return;
+        const rs=[...b10.rods.children];
+        for(let i=rs.length-q.b/10;i<rs.length;i++) rs[i].classList.add('cut');
+        sfx('swoosh');
+        Q('还剩多少？',['b10_left']); showChoices(q.ans, 10, 100, extras);
+      })();
+    }
+    q.hint = async g => { await countBase10(b10.rods, b10.cubes, g); };
+  },
+  place(q, g){
+    const b10=makeB10(q.t, q.u);
+    $('#stage').append(b10.wrap);
+    const swap = q.u*10+q.t;
+    const extras=[swap, q.ans+10, q.ans-10, q.ans+1, q.ans-1].filter(x=>x>=11&&x<=59);
+    q.eq = `${q.t*10} + ${q.u} = ${q.ans}`; q.eqKeys = eqKeys(q.t*10,'+',q.u,q.ans);
+    Q('这些能量条和能量块，合起来是多少？',['b10_place_q']); showChoices(q.ans, 11, 59, extras);
+    q.hint = async g => { await countBase10(b10.rods, b10.cubes, g); };
+  },
+  no50(q, g){ setupB10Simple(q, g, 50); },
+  no100(q, g){ setupB10Simple(q, g, 100); },
+  add50(q, g){ setupB10Carry(q, g, 50); },
+  add100(q, g){ setupB10Carry(q, g, 100); },
+  sub50(q, g){ setupB10Borrow(q, g, 50); },
+  sub100(q, g){ setupB10Borrow(q, g, 100); },
+  eq100(q, g){
+    const box=el('div','bigeq',`<span>${colorNum(q.a)}</span><span>${q.op}</span><span>${colorNum(q.b)}</span><span>=</span><span class="cardback">?</span>`);
+    $('#stage').appendChild(box);
+    q.eq = `${q.a} ${q.op} ${q.b} = ${q.ans}`; q.eqKeys = eqKeys(q.a,q.op,q.b,q.ans);
+    const extras=[q.ans+10,q.ans-10,q.ans+1,q.ans-1,q.ans+2,q.ans-2].filter(x=>x>=1&&x<=100);
+    Q('这道算式等于几？',['eq_q']); showChoices(q.ans, 1, 100, extras);
+    let hintB10 = null;
+    q.hint = async g => {
+      await play(['b10_eq_hint']); if(g!==gen) return;
+      if(!hintB10){
+        hintB10 = makeB10(Math.floor(q.ans/10), q.ans%10);
+        if(q.op==='-'){
+          const bt=Math.floor(q.b/10), bu=q.b%10;
+          for(let i=0;i<bt;i++) hintB10.rods.appendChild(makeRod('cut'));
+          for(let i=0;i<bu;i++) hintB10.cubes.appendChild(makeCube('cut'));
+        }
+        $('#stage').appendChild(hintB10.wrap);
+      }
+      await countBase10(hintB10.rods, hintB10.cubes, g);
+    };
+    q.onRightExtra = ()=>{ const cb=box.querySelector('.cardback'); cb.textContent=q.ans; cb.classList.add('flip'); };
   }
 };
 
-/* ========= 3D 大 Boss：混沌魔龙 ========= */
+function setupB10Simple(q, g, hi){
+  const bar=el('div','eqbar',`${colorNum(q.a)} <span>${q.op}</span> ${colorNum(q.b)} <span>=</span> <span>?</span>`);
+  const at=Math.floor(q.a/10), au=q.a%10, bt=Math.floor(q.b/10), bu=q.b%10;
+  const b10 = q.op==='+' ? makeB10(at, au, bt, bu) : makeB10(at, au);
+  $('#stage').append(bar, b10.wrap);
+  const extras=[q.ans+10,q.ans-10,q.ans+1,q.ans-1,q.ans+2,q.ans-2].filter(x=>x>=1&&x<=hi);
+  q.eq = `${q.a} ${q.op} ${q.b} = ${q.ans}`; q.eqKeys = eqKeys(q.a,q.op,q.b,q.ans);
+  if(q.op==='+'){
+    Q('现在一共有多少？',['b10_howmany']); showChoices(q.ans, 1, hi, extras);
+  } else {
+    (async()=>{
+      await wait(450); if(g!==gen) return;
+      const rs=[...b10.rods.children], cs=[...b10.cubes.children];
+      for(let i=rs.length-bt;i<rs.length;i++) rs[i].classList.add('cut');
+      for(let i=cs.length-bu;i<cs.length;i++) cs[i].classList.add('cut');
+      sfx('swoosh');
+      Q('还剩多少？',['b10_left']); showChoices(q.ans, 1, hi, extras);
+    })();
+  }
+  q.hint = async g => { await countBase10(b10.rods, b10.cubes, g); };
+}
+
+function setupB10Carry(q, g, hi){
+  const bar=el('div','eqbar',`${colorNum(q.a)} <span>+</span> ${colorNum(q.b)} <span>=</span> <span>?</span>`);
+  const at=Math.floor(q.a/10), au=q.a%10, bt=Math.floor(q.b/10), bu=q.b%10;
+  const b10=makeB10(at, au, bt, bu);
+  const btn=el('button','btn actbtn','⚡ 把 10 颗合成 1 条能量条');
+  $('#stage').append(bar, b10.wrap, btn);
+  let done=false;
+  btn.onclick = async ()=>{
+    if(done || R.locked) return; done=true; sfx('swoosh');
+    btn.remove();
+    const cs=[...b10.cubes.children];
+    for(let i=0;i<10 && i<cs.length;i++) cs[i].remove();
+    b10.rods.appendChild(makeRod('newrod'));
+    await play([q.ans===100?'b10_hundred':'b10_carried']); if(g!==gen) return;
+    const extras=[q.ans-10,q.ans+10,q.ans-1,q.ans+1].filter(x=>x>=10&&x<=hi);
+    Q('现在一共有多少？',['b10_howmany']); showChoices(q.ans, 10, hi, extras);
+  };
+  q.eq = `${q.a} + ${q.b} = ${q.ans}`; q.eqKeys = eqKeys(q.a,'+',q.b,q.ans);
+  Q('个位满十啦！点按钮把十颗合成一条！',['b10_carry']);
+  q.hint = async g => { await countBase10(b10.rods, b10.cubes, g); };
+}
+
+function setupB10Borrow(q, g, hi){
+  const bar=el('div','eqbar',`${colorNum(q.a)} <span>-</span> ${colorNum(q.b)} <span>=</span> <span>?</span>`);
+  const at=Math.floor(q.a/10), au=q.a%10, bt=Math.floor(q.b/10), bu=q.b%10;
+  const b10=makeB10(at, au);
+  const btn=el('button','btn actbtn','⚡ 拆开 1 条能量条（变成 10 颗）');
+  const lastRod=b10.rods.lastChild; lastRod.classList.add('tapme');
+  $('#stage').append(bar, b10.wrap, btn);
+  let done=false;
+  const unpack = async ()=>{
+    if(done || R.locked) return; done=true; sfx('swoosh');
+    btn.remove(); lastRod.remove();
+    const added=[];
+    for(let i=0;i<10;i++){ const c=makeCube('borrowed'); b10.cubes.appendChild(c); added.push(c); }
+    await play(['b10_borrowed']); if(g!==gen) return;
+    await wait(300); if(g!==gen) return;
+    const rs=[...b10.rods.children];
+    for(let i=rs.length-bt;i<rs.length;i++) rs[i].classList.add('cut');
+    for(let i=0;i<bu;i++) added[i].classList.add('cut');
+    sfx('tap');
+    const extras=[q.ans+10,q.ans-10,q.ans+1,q.ans-1].filter(x=>x>=1&&x<=hi);
+    Q('还剩多少？',['b10_left']); showChoices(q.ans, 1, hi, extras);
+  };
+  lastRod.onclick = unpack; btn.onclick = unpack;
+  q.eq = `${q.a} - ${q.b} = ${q.ans}`; q.eqKeys = eqKeys(q.a,'-',q.b,q.ans);
+  Q('个位不够减！点一下能量条，把它拆开！',['b10_borrow']);
+  q.hint = async g => { await countBase10(b10.rods, b10.cubes, g); };
+}
+
+/* ========= 3D 大 Boss：混沌魔龙 & 烈焰百数龙王 ========= */
 const Boss = (function(){
-  let ok=false, tried=false, R3, scene, cam, grp, head, wings=[], crystals=[], bodyMats=[], eyeMat, shield, coreCtx, coreTex, stars, parts=null, raf=0, running=false, last=0, t=0, coreT=0;
+  let ok=false, tried=false, R3, scene, cam, grp, head, wings=[], crystals=[], bodyMats=[], eyeMat, hornMat, ringMat, shield, coreCtx, coreTex, stars, parts=null, raf=0, running=false, last=0, t=0, coreT=0;
   let st = {};
-  const CRYS = [0x30e0ff,0xff3cf0];
+  const CRYS1 = [0x30e0ff,0xff3cf0], CRYS2 = [0xffd76a,0xff5a2b];
   function drawCore(n){
     const x=coreCtx; x.clearRect(0,0,128,128);
-    const gr=x.createRadialGradient(64,64,6,64,64,64); gr.addColorStop(0,st.angry?'#ffd0d0':'#ffffff'); gr.addColorStop(.45,st.angry?'#ff3030':'#30e0ff'); gr.addColorStop(1,'rgba(0,0,0,0)');
+    const gr=x.createRadialGradient(64,64,6,64,64,64);
+    gr.addColorStop(0,st.angry?'#ffd0d0':'#ffffff');
+    gr.addColorStop(.45,st.angry?'#ff3030':(st.tier===2?'#ffb830':'#30e0ff'));
+    gr.addColorStop(1,'rgba(0,0,0,0)');
     x.fillStyle=gr; x.beginPath(); x.arc(64,64,64,0,Math.PI*2); x.fill();
-    x.fillStyle='#1b0a3a'; x.font='bold 70px sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(String(n),64,68);
+    x.fillStyle='#1b0a3a'; x.font=`bold ${String(n).length>1?52:70}px sans-serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(String(n),64,68);
     coreTex.needsUpdate=true;
   }
   function build(){
@@ -771,27 +1050,28 @@ const Boss = (function(){
     for(let i=0;i<700;i++){ arr[i*3]=(Math.random()-.5)*44; arr[i*3+1]=(Math.random()-.25)*22; arr[i*3+2]=-6-Math.random()*22; }
     sg.setAttribute('position',new THREE.BufferAttribute(arr,3));
     stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.09})); scene.add(stars);
-    const ring=new THREE.Mesh(new THREE.RingGeometry(1.6,1.95,56),new THREE.MeshBasicMaterial({color:0x30e0ff,transparent:true,opacity:.45,side:THREE.DoubleSide}));
+    ringMat=new THREE.MeshBasicMaterial({color:0x30e0ff,transparent:true,opacity:.45,side:THREE.DoubleSide});
+    const ring=new THREE.Mesh(new THREE.RingGeometry(1.6,1.95,56),ringMat);
     ring.rotation.x=-Math.PI/2; ring.position.y=-1.5; scene.add(ring);
     grp=new THREE.Group(); scene.add(grp);
     const mat=()=>{ const m=new THREE.MeshStandardMaterial({color:0x2a1846,roughness:.35,metalness:.55,flatShading:true}); bodyMats.push(m); return m; };
     const body=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),mat()); body.scale.set(1,1.15,.9); grp.add(body);
     const belly=new THREE.Mesh(new THREE.IcosahedronGeometry(.7,0),mat()); belly.position.set(0,-.35,.35); grp.add(belly);
     const cv=document.createElement('canvas'); cv.width=cv.height=128; coreCtx=cv.getContext('2d'); coreTex=new THREE.CanvasTexture(cv);
-    const core=new THREE.Mesh(new THREE.CircleGeometry(.34,32),new THREE.MeshBasicMaterial({map:coreTex,transparent:true}));
-    core.position.set(0,.1,.9); grp.add(core);
+    const core=new THREE.Mesh(new THREE.CircleGeometry(.36,32),new THREE.MeshBasicMaterial({map:coreTex,transparent:true}));
+    core.position.set(0,.1,.92); grp.add(core);
     head=new THREE.Group(); head.position.set(0,1.45,.25); grp.add(head);
     head.add(new THREE.Mesh(new THREE.DodecahedronGeometry(.55,0),mat()));
     const snout=new THREE.Mesh(new THREE.ConeGeometry(.3,.8,5),mat()); snout.rotation.x=Math.PI/2; snout.position.set(0,-.1,.62); head.add(snout);
     eyeMat=new THREE.MeshBasicMaterial({color:0xffe14a});
-    const hornMat=new THREE.MeshStandardMaterial({color:0xd8d0ff,flatShading:true,roughness:.3,metalness:.2});
+    hornMat=new THREE.MeshStandardMaterial({color:0xd8d0ff,flatShading:true,roughness:.3,metalness:.3});
     [-1,1].forEach(s=>{
       const e=new THREE.Mesh(new THREE.SphereGeometry(.1,12,12),eyeMat); e.position.set(.24*s,.12,.43); head.add(e);
       const h=new THREE.Mesh(new THREE.ConeGeometry(.09,.8,6),hornMat); h.position.set(.3*s,.58,-.12); h.rotation.set(-.55,0,-.55*s); head.add(h);
       const arm=new THREE.Mesh(new THREE.ConeGeometry(.15,.65,5),mat()); arm.position.set(.88*s,-.25,.35); arm.rotation.set(.7,0,.5*s); grp.add(arm);
     });
     for(let i=0;i<16;i++){
-      const col=CRYS[i%2], m=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.8,flatShading:true,roughness:.2});
+      const col=CRYS1[i%2], m=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.8,flatShading:true,roughness:.2});
       const c=new THREE.Mesh(new THREE.ConeGeometry(.11,.6,5),m);
       const th=Math.PI*.15+Math.random()*Math.PI*1.7, ph=.15+Math.random()*1.1;
       const dir=new THREE.Vector3(Math.sin(ph)*Math.cos(th), Math.cos(ph)*1.1, -Math.abs(Math.sin(ph)*Math.sin(th))*.9 - .1).normalize();
@@ -802,8 +1082,9 @@ const Boss = (function(){
     const wg=new THREE.ShapeGeometry(shp);
     [-1,1].forEach(s=>{
       const piv=new THREE.Group(); piv.position.set(.55*s,.65,-.5);
-      const w=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({color:0x4b2a7a,emissive:0x1a0830,side:THREE.DoubleSide,flatShading:true,transparent:true,opacity:.93}));
-      w.scale.x=s; piv.add(w); grp.add(piv); wings.push({piv,s});
+      const wmat=new THREE.MeshStandardMaterial({color:0x4b2a7a,emissive:0x1a0830,side:THREE.DoubleSide,flatShading:true,transparent:true,opacity:.93});
+      const w=new THREE.Mesh(wg,wmat);
+      w.scale.x=s; piv.add(w); grp.add(piv); wings.push({piv,s,mat:wmat});
     });
     for(let i=0;i<4;i++){ const seg=new THREE.Mesh(new THREE.ConeGeometry(.28-i*.06,.6,5),mat()); seg.position.set(Math.sin(i)*.25,-.85-i*.12,-.8-i*.45); seg.rotation.x=-Math.PI/2.3; grp.add(seg); }
     shield=new THREE.Mesh(new THREE.IcosahedronGeometry(2.2,1),new THREE.MeshBasicMaterial({color:0x7ff3ff,transparent:true,opacity:0,wireframe:true}));
@@ -817,14 +1098,18 @@ const Boss = (function(){
     ok=true; return true;
   }
   function resize(){ const h=$('#bossView'), w=h.clientWidth||600, hh=h.clientHeight||300; R3.setSize(w,hh,false); cam.aspect=w/hh; cam.updateProjectionMatrix(); }
-  function reset(){
-    st={hit:0,block:0,angry:false,intro:0,userRot:0,cb:null};
-    bodyMats.forEach(m=>{ m.color.setHex(0x2a1846); m.emissive.setHex(0x000000); });
-    eyeMat.color.setHex(0xffe14a);
-    crystals.forEach((c,i)=>{ c.material.color.setHex(CRYS[i%2]); c.material.emissive.setHex(CRYS[i%2]); });
+  function reset(tier){
+    st={tier:tier||1,hit:0,block:0,angry:false,intro:0,userRot:0,cb:null};
+    const is2 = st.tier===2, crys = is2?CRYS2:CRYS1;
+    bodyMats.forEach(m=>{ m.color.setHex(is2?0x661a24:0x2a1846); m.emissive.setHex(0x000000); });
+    eyeMat.color.setHex(is2?0x7fdcff:0xffe14a);
+    hornMat.color.setHex(is2?0xffd76a:0xd8d0ff);
+    ringMat.color.setHex(is2?0xffd76a:0x30e0ff);
+    wings.forEach(w=>{ w.mat.color.setHex(is2?0xb84318:0x4b2a7a); w.mat.emissive.setHex(is2?0x3a1000:0x1a0830); });
+    crystals.forEach((c,i)=>{ c.material.color.setHex(crys[i%2]); c.material.emissive.setHex(crys[i%2]); });
     if(parts){ scene.remove(parts); parts=null; }
     grp.visible=true; grp.position.set(0,0,-18); grp.scale.setScalar(.4); grp.rotation.set(0,0,0);
-    drawCore(7);
+    drawCore(is2?88:7);
   }
   function loop(now){
     if(!running) return;
@@ -838,9 +1123,9 @@ const Boss = (function(){
     wings.forEach(w=>{ w.piv.rotation.z=w.s*Math.sin(t*3*sp)*.38; w.piv.rotation.y=-w.s*.45; });
     crystals.forEach((c,i)=>{ c.material.emissiveIntensity=.55+.45*Math.sin(t*2.2+i); });
     if(st.hit>0){ st.hit=Math.max(0,st.hit-dt*2.2); bodyMats.forEach(m=>m.emissive.setRGB(st.hit,st.hit,st.hit)); grp.rotation.x=-st.hit*.45; }
-    else { grp.rotation.x=0; if(st.angry) bodyMats.forEach(m=>m.emissive.setRGB(.18+.08*Math.sin(t*6),0,0)); }
+    else { grp.rotation.x=0; if(st.angry) bodyMats.forEach(m=>m.emissive.setRGB(.22+.1*Math.sin(t*6),0,0)); }
     if(st.block>0){ st.block=Math.max(0,st.block-dt*.8); shield.material.opacity=Math.min(.7,st.block); shield.rotation.y+=dt*2; shield.visible=true; } else shield.visible=false;
-    coreT+=dt; if(coreT>.45){ coreT=0; drawCore(rand(0,9)); }
+    coreT+=dt; if(coreT>.45){ coreT=0; drawCore(st.tier===2?rand(10,99):rand(0,9)); }
     stars.rotation.y+=dt*.01;
     if(parts){
       const p=parts.geometry.attributes.position, v=parts.userData.v;
@@ -851,10 +1136,10 @@ const Boss = (function(){
     R3.render(scene,cam);
   }
   return {
-    start(){
+    start(tier){
       const host=$('#bossView'); host.innerHTML='';
-      if(!ok && (tried || !build())){ host.innerHTML='<div class="boss2d" id="boss2d">🐉</div>'; return false; }
-      host.appendChild(R3.domElement); resize(); reset();
+      if(!ok && (tried || !build())){ host.innerHTML=`<div class="boss2d" id="boss2d">${tier===2?'👑🐉':'🐉'}</div>`; return false; }
+      host.appendChild(R3.domElement); resize(); reset(tier);
       running=true; last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); return true;
     },
     stop(){ running=false; cancelAnimationFrame(raf); },
@@ -878,21 +1163,28 @@ const Boss = (function(){
   };
 })();
 
-function bossUnlocked(){ return S.settings.unlockAll || allDone(); }
-function bossPool(){
-  const ids = LEVELS.map((_,i)=>i).filter(i=> S.settings.enabled[i] && (S.settings.unlockAll || S.levels[i].completed>0));
-  return ids.length ? ids : [0];
+function bossUnlocked(tier){
+  if(S.settings.unlockAll) return true;
+  return tier===2 ? (sDone(3) && sDone(4)) : (sDone(1) && sDone(2));
 }
-async function startBoss(){
-  R = {mode:'boss', li:0, lastLi:-1, keys:new Set(), q:null, firstTry:true, locked:true, hp:BOSS_HP, angry:false};
-  S.boss.tries++; save();
+function bossPool(tier){
+  const seasons = tier===2 ? [3,4] : [1,2];
+  const ids = LEVELS.map((lv,i)=>({lv,i})).filter(x=> seasons.includes(x.lv.s) && S.settings.enabled[x.i] && (S.settings.unlockAll || S.levels[x.i].completed>0)).map(x=>x.i);
+  return ids.length ? ids : [tier===2?11:0];
+}
+async function startBoss(tier){
+  tier = tier||1;
+  R = {mode:'boss', tier, li:0, lastLi:-1, keys:new Set(), q:null, firstTry:true, locked:true, hp:BOSS_HP, angry:false};
+  if(tier===2) S.boss2.tries++; else S.boss.tries++;
+  save();
   $('#sGame').classList.add('boss-mode');
   show('sGame'); stopAll(); const g=gen;
-  $('#stage').innerHTML=''; $('#choices').innerHTML=''; $('#eq').className='eq'; $('#qtext').textContent='混沌魔龙来了！';
+  $('#stage').innerHTML=''; $('#choices').innerHTML=''; $('#eq').className='eq';
+  $('#qtext').textContent = tier===2 ? '烈焰百数龙王降临！' : '混沌魔龙来了！';
   renderProgress();
-  Boss.start(); sfx('roar');
+  Boss.start(tier); sfx('roar');
   await wait(600); if(g!==gen) return;
-  await play(['boss_come']); if(g!==gen) return;
+  await play([tier===2?'boss2_come':'boss_come']); if(g!==gen) return;
   nextQ();
 }
 function flyCard(){
@@ -913,26 +1205,30 @@ async function bossRight(g){
   Boss.hit(); sfx('boom'); R.hp--; renderProgress();
   await wait(1200); if(g!==gen) return;
   if(R.hp<=0) return bossWin(g);
-  if(R.hp<=3 && !R.angry){ R.angry=true; Boss.angry(); sfx('roar'); await play(['boss_angry']); if(g!==gen) return; }
+  if(R.hp<=3 && !R.angry){ R.angry=true; Boss.angry(); sfx('roar'); await play([R.tier===2?'boss2_angry':'boss_angry']); if(g!==gen) return; }
   nextQ();
 }
 function bossWin(g){
-  S.boss.wins++;
-  const got = LEGENDS.some(l=>S.legends[l.id]) ? [pick(LEGENDS)] : LEGENDS.slice();
-  got.forEach(l=>{ S.legends[l.id]=(S.legends[l.id]||0)+1; });
+  const is2 = R.tier===2;
+  if(is2) S.boss2.wins++; else S.boss.wins++;
+  const deck = is2 ? SUPREMES : LEGENDS, bag = is2 ? S.supremes : S.legends;
+  const got = deck.some(l=>bag[l.id]) ? [pick(deck)] : deck.slice();
+  got.forEach(l=>{ bag[l.id]=(bag[l.id]||0)+1; });
   save();
-  $('#qtext').textContent='你打败了混沌魔龙！'; $('#choices').innerHTML=''; $('#stage').innerHTML='';
+  $('#qtext').textContent = is2 ? '你打败了烈焰百数龙王！' : '你打败了混沌魔龙！';
+  $('#choices').innerHTML=''; $('#stage').innerHTML='';
   sfx('boom'); burst(); burst();
   Boss.explode(()=>{
     if(g!==gen) return;
+    $('#ovLegendTitle').textContent = is2 ? '👑 打败烈焰百数龙王！至尊炫卡！' : '🏆 打败混沌魔龙！传说炫卡！';
     const row=$('#legendRow'); row.innerHTML='';
     got.forEach(l=>row.appendChild(holoCard(l)));
     $('#ovLegend').classList.add('show');
-    play(['boss_win','en_win']);
+    play([is2?'boss2_win':'boss_win','en_win']);
   });
 }
 function holoCard(l){
-  const h=el('div','holo',`<div class="lstar">★ 传说 ★</div>${l.e}<div class="lname">${l.n}</div>`);
+  const h=el('div','holo'+(l.sup?' supreme':''),`<div class="lstar">${l.sup?'👑 至尊 👑':'★ 传说 ★'}</div>${l.e}<div class="lname">${l.n}</div>`);
   h.addEventListener('pointermove',e=>{ const r=h.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; h.style.transform=`rotateY(${x*30}deg) rotateX(${-y*30}deg) scale(1.05)`; });
   ['pointerleave','pointerup','pointercancel'].forEach(ev=>h.addEventListener(ev,()=>{ h.style.transform=''; }));
   return h;
@@ -948,32 +1244,41 @@ function playable(i){
 function goMap(tab){
   stopAll(); Boss.stop(); $('#sGame').classList.remove('boss-mode'); show('sMap');
   if(tab) mapTab = tab;
-  if(justS2){ mapTab = 2; }
+  if(justSeason){ mapTab = justSeason; }
   $('#mapTitle').textContent = `${nm()}的炫卡数学大冒险`;
   const tabs=$('#tabs'); tabs.innerHTML='';
-  [[1,'第一季'],[2,'第二季'],[3,'🐉 大魔王']].forEach(([k,t])=>{
-    const lock = (k===2 && !S.settings.unlockAll && !s1Done()) || (k===3 && !bossUnlocked());
+  [[1,'第一季'],[2,'第二季'],[3,'第三季·50'],[4,'第四季·100'],[5,'🐉 大魔王']].forEach(([k,t])=>{
+    const lock = !S.settings.unlockAll && (
+      (k===2 && !sDone(1)) ||
+      (k===3 && !(sDone(1)&&sDone(2))) ||
+      (k===4 && !(sDone(1)&&sDone(2)&&sDone(3))) ||
+      (k===5 && !bossUnlocked(1) && !bossUnlocked(2))
+    );
     const b=el('button','tab'+(mapTab===k?' on':'')+(lock?' lock':''), (lock?'🔒 ':'')+t);
     b.onclick=()=>{ mapTab=k; renderGrid(); [...tabs.children].forEach((x,i)=>x.classList.toggle('on',i===k-1)); };
     tabs.appendChild(b);
   });
   renderGrid();
-  if(justS2){ justS2=false; play(['s2']); }
+  if(justSeason){ const sn=justSeason; justSeason=0; play(['s'+sn]); }
   else if(!greeted){ greeted=true; play(['pick']); }
 }
 function renderGrid(){
-  const g=$('#levelGrid'); g.innerHTML='';
-  if(mapTab===3){
-    const ok=bossUnlocked();
-    const b=el('button','lv bosstile'+(ok?'':' locked'),
-      `<div class="lv-ic">${ok?'🐉':'🔒'}</div><div class="lv-n">混沌魔龙 · 数字吞噬者</div><div class="lv-s">${ok?`打赢 ${S.boss.wins} 次`:'通关第一季和第二季全部关卡解锁'}</div>`);
-    b.onclick=()=>{ if(!ok){ play(['boss_locked']); return; } startBoss(); };
-    g.appendChild(b); return;
+  const g=$('#levelGrid'); g.innerHTML=''; g.classList.toggle('boss-grid', mapTab===5);
+  if(mapTab===5){
+    const ok1=bossUnlocked(1), ok2=bossUnlocked(2);
+    const b1=el('button','lv bosstile'+(ok1?'':' locked'),
+      `<div class="lv-ic">${ok1?'🐉':'🔒'}</div><div class="lv-n">混沌魔龙（20以内）</div><div class="lv-s">${ok1?`打赢 ${S.boss.wins} 次`:'通关第一、二季解锁'}</div>`);
+    b1.onclick=()=>{ if(!ok1){ play(['boss_locked']); return; } startBoss(1); };
+    const b2=el('button','lv bosstile b2'+(ok2?'':' locked'),
+      `<div class="lv-ic">${ok2?'👑':'🔒'}</div><div class="lv-n">烈焰百数龙王（100以内）</div><div class="lv-s">${ok2?`打赢 ${S.boss2.wins} 次`:'通关第三、四季解锁'}</div>`);
+    b2.onclick=()=>{ if(!ok2){ play(['boss2_locked']); return; } startBoss(2); };
+    g.append(b1, b2); return;
   }
   LEVELS.forEach((lv,i)=>{
     if(lv.s!==mapTab || !S.settings.enabled[i]) return;
     const ok = playable(i), L=S.levels[i];
-    const b = el('button','lv'+(lv.s===2?' s2':'')+(ok?'':' locked'),
+    const scls = lv.s>1 ? ' s'+lv.s : '';
+    const b = el('button','lv'+scls+(ok?'':' locked'),
       `<div class="lv-ic">${ok?lv.icon:'🔒'}</div><div class="lv-n">${lv.name}</div><div class="lv-s">${'⭐'.repeat(Math.min(L.completed,5))}</div>`);
     b.onclick = ()=>{ if(!ok){ play(['locked']); return; } startLevel(i); };
     g.appendChild(b);
@@ -982,7 +1287,11 @@ function renderGrid(){
 function goAlbum(){
   stopAll(); show('sAlbum');
   const a=$('#album'); a.innerHTML='';
-  a.appendChild(el('h3','','🏆 传说炫卡'));
+  a.appendChild(el('h3','','👑 至尊炫卡（打败烈焰百数龙王获得）'));
+  const sg=el('div','agrid');
+  SUPREMES.forEach(l=>{ const n=S.supremes[l.id]||0; const d=el('div','acard'+(n?'':' no')); d.appendChild(holoCard(l)); d.appendChild(el('div','',n?`${l.n}${n>1?' ×'+n:''}`:'打败百数龙王获得')); sg.appendChild(d); });
+  a.appendChild(sg);
+  a.appendChild(el('h3','','🏆 传说炫卡（打败混沌魔龙获得）'));
   const lg=el('div','agrid');
   LEGENDS.forEach(l=>{ const n=S.legends[l.id]||0; const d=el('div','acard'+(n?'':' no')); d.appendChild(holoCard(l)); d.appendChild(el('div','',n?`${l.n}${n>1?' ×'+n:''}`:'打败魔龙获得')); lg.appendChild(d); });
   a.appendChild(lg);
@@ -1010,14 +1319,22 @@ function longPress(node, ms, cb, onProg){
 function goParent(){
   stopAll(); Boss.stop(); show('sParent');
   const tb=$('#statBody'); tb.innerHTML='';
+  const sm = ['','①','②','③','④'];
   LEVELS.forEach((lv,i)=>{
     const L=S.levels[i];
     const top = Object.entries(L.wrongs).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,v])=>`${k}（${v}次）`).join('、') || '—';
     const rate = L.total? Math.round(L.right/L.total*100)+'%' : '—';
-    const diff = (lv.id==='add20') ? '20 以内' : (lv.id==='teen' ? (curMax(i)<=5?'11~15':'11~19') : curMax(i)+' 以内');
-    tb.appendChild(el('tr','',`<td>${lv.s===2?'②':'①'} ${lv.icon} ${lv.name}</td><td>${diff}</td><td>${L.completed}</td><td>${L.total}</td><td>${rate}</td><td>${top}</td>`));
+    let diff = curMax(i)+' 以内';
+    if(lv.id==='add20'||lv.id==='sub20') diff='20 以内';
+    else if(lv.id==='teen') diff=curMax(i)<=5?'11~15':'11~19';
+    else if(lv.id==='tens') diff=curMax(i)<=5?'50 以内整十':'100 以内整十';
+    else if(lv.id==='place') diff=curMax(i)<=5?'11~39':'11~49';
+    else if(['no50','add50','sub50'].includes(lv.id)) diff=curMax(i)<=5?'50 内初级':'50 内进阶';
+    else if(['no100','add100','sub100'].includes(lv.id)) diff='100 以内';
+    else if(lv.id==='eq100') diff=curMax(i)<=5?'50 以内速算':'100 以内速算';
+    tb.appendChild(el('tr','',`<td>${sm[lv.s]} ${lv.icon} ${lv.name}</td><td>${diff}</td><td>${L.completed}</td><td>${L.total}</td><td>${rate}</td><td>${top}</td>`));
   });
-  $('#bossStat').textContent = `大魔王：挑战 ${S.boss.tries} 次，打赢 ${S.boss.wins} 次；传说炫卡 ${LEGENDS.filter(l=>S.legends[l.id]).length}/3 张。`;
+  $('#bossStat').textContent = `混沌魔龙（20以内）：挑战 ${S.boss.tries} 次，打赢 ${S.boss.wins} 次，传说卡 ${LEGENDS.filter(l=>S.legends[l.id]).length}/3；烈焰百数龙王（100以内）：挑战 ${S.boss2.tries} 次，打赢 ${S.boss2.wins} 次，至尊卡 ${SUPREMES.filter(l=>S.supremes[l.id]).length}/3。`;
   $('#setName').value = S.settings.name;
   $('#setMax').value = String(S.settings.max);
   $('#setMin').value = String(S.settings.minutes);
@@ -1059,7 +1376,7 @@ longPress($('#corner'), 3000, goParent);
 $('#btnStart').onclick = ()=>{
   initAudio();
   sessionStart = Date.now();
-  let went=false; const go=()=>{ if(!went && $('#sStart').classList.contains('active')){ went=true; goMap(s1Done()?2:1); } };
+  let went=false; const go=()=>{ if(!went && $('#sStart').classList.contains('active')){ went=true; goMap(sDone(3)?4:sDone(2)?3:sDone(1)?2:1); } };
   play([isHetao()?'welcome':'welcome_plain']).then(go);
   setTimeout(go, 5000);
 };
